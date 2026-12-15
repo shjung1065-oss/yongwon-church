@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용원교회 홈페이지 시안</title>
+<meta name="claude:search" content="용원교회 홈페이지 시안으로, 따뜻한 노을빛 색감의 교회 웹사이트 디자인입니다. 교회안내, 말씀, 양육, 나눔과교제 네 개의 메인메뉴와 예배시간, 담임목사 인사말, 설교, 양육과정, 교회소식, 오시는 길 섹션으로 구성됩니다. 언덕 위 작은 교회 일러스트가 첫 화면을 채우는 작은 교회 홈페이지 템플릿입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1c130f);
+--ink:light-dark(#3a2418,#f6e6d6);
+--soft:light-dark(#7a5a47,#c9ac96);
+--warm:light-dark(#fdebd8,#2a1c15);
+--peach:light-dark(#f8d2ad,#3a271c);
+--sun:light-dark(#e8692b,#ff8c4d);
+--deep:light-dark(#3a2418,#120c09);
+--card:light-dark(#ffffff,#24180f);
+--line:light-dark(#f0dcc8,#3a2a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+h3{font-size:21px}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(48px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 32px}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Gowun Dodum",sans-serif;font-size:24px;margin-right:auto}
+.logo svg{width:34px;height:34px}
+nav>ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+nav li{position:relative}
+nav>ul>li>a{display:block;padding:22px 16px;text-decoration:none;font-weight:500}
+nav>ul>li>a:hover{color:var(--sun)}
+.sub{position:absolute;left:50%;top:100%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;list-style:none;margin:0;min-width:170px;box-shadow:0 12px 30px rgb(58 36 24/.12);opacity:0;visibility:hidden;transition:.15s}
+nav li:hover .sub,nav li:focus-within .sub{opacity:1;visibility:visible}
+.sub a{display:block;padding:9px 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
+.sub a:hover{background:var(--warm);color:var(--sun)}
+.menu{display:none;width:44px;height:44px;border:0;background:var(--warm);border-radius:12px;color:var(--ink);cursor:pointer}
+.menu span,.menu span::before,.menu span::after{display:block;width:20px;height:2px;background:currentColor;margin:auto;position:relative;content:""}
+.menu span::before{position:absolute;top:-6px}.menu span::after{position:absolute;top:6px}
+@media(max-width:860px){
+ .menu{display:block}
+ nav{position:absolute;left:0;right:0;top:68px;background:var(--bg);border-bottom:1px solid var(--line);display:none;max-height:calc(100dvh - 68px);overflow:auto}
+ nav.open{display:block}
+ nav>ul{flex-direction:column;padding:8px max(5vw,16px) 20px}
+ nav>ul>li>a{padding:14px 4px;font-size:18px;border-bottom:1px solid var(--line)}
+ .sub{position:static;transform:none;opacity:1;visibility:visible;box-shadow:none;border:0;display:flex;flex-wrap:wrap;gap:4px;padding:8px 0 12px;background:none}
+ .sub a{background:var(--warm);font-size:15px}
+}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(#f9b27a,#fbd9b4 60%,#fdebd8);overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(#2d1a2b,#5a2e2a 55%,#7a3f28)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#2d1a2b,#5a2e2a 55%,#7a3f28)}}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px;padding:clamp(40px,6vw,80px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(36px,5.4vw,58px);color:#3a2418;margin-bottom:18px}
+.hero p{color:#5c3a28;font-size:18px;max-width:30ch;margin:0 0 28px}
+:root[data-theme=dark] .hero h1,:root[data-theme=dark] .hero p{color:#fbe3cc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1,:root:not([data-theme=light]) .hero p{color:#fbe3cc}}
+.verse{font-size:15px!important;opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:40px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--sun);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+.btn.ghost{background:rgb(255 255 255/.7);color:#3a2418}
+.btn:hover{filter:brightness(1.07)}
+.art{align-self:end}
+.art svg{width:100%;height:auto}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.btns{padding-bottom:8px}}
+
+/* quick */
+.quick{background:var(--deep);color:#f6e6d6}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1px;background:rgb(255 255 255/.12);border-radius:20px;overflow:hidden}
+.q{background:var(--deep);padding:26px 24px;text-decoration:none;display:flex;gap:16px;align-items:flex-start}
+.q:hover{background:#4a2e20}
+.q svg{width:40px;height:40px;flex:none;color:#ffb07a}
+.q b{display:block;font-size:18px;font-family:"Gowun Dodum",sans-serif;font-weight:400}
+.q small{color:#d9bca6;font-size:14px}
+
+/* worship */
+.worship{background:var(--warm)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.wcard{background:var(--card);border-radius:20px;padding:26px}
+.wcard h3{margin-bottom:12px;color:var(--sun)}
+.wcard ul{list-style:none;margin:0;padding:0}
+.wcard li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px dashed var(--line)}
+.wcard li:first-child{border-top:0}
+.wcard li span:last-child{font-weight:700;white-space:nowrap}
+
+/* greet */
+.greet .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:28px;background:var(--peach);display:grid;place-items:center;overflow:hidden}
+.portrait svg{width:70%}
+.greet blockquote{margin:0 0 20px;font-family:"Gowun Dodum",sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.45}
+.greet p{color:var(--soft);max-width:62ch}
+.sign{color:var(--ink)!important;font-weight:700;margin-top:20px}
+.sign span{font-family:"Gowun Dodum",sans-serif;font-size:24px;font-weight:400;margin-left:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tabs a{padding:10px 16px;border-radius:999px;background:var(--warm);text-decoration:none;font-size:15px}
+.tabs a:hover{color:var(--sun)}
+@media(max-width:760px){.greet .wrap{grid-template-columns:1fr}.portrait{max-width:320px}}
+
+/* word */
+.word{background:var(--peach)}
+.wd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.video{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#5a2e1c,#b4552a);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;text-decoration:none}
+.video .play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:rgb(255 255 255/.92);display:grid;place-items:center}
+.video .play::after{content:"";border-left:22px solid var(--sun);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.video small{opacity:.85}
+.video b{font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:clamp(20px,2.4vw,28px)}
+.list{background:var(--card);border-radius:22px;padding:8px 22px}
+.list a{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}
+.list a:first-child{border-top:0}
+.list a:hover b{color:var(--sun)}
+.tag{grid-row:span 2;align-self:center;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--warm);color:var(--sun);font-weight:700}
+.list b{font-weight:500}
+.list small{color:var(--soft);font-size:13px}
+@media(max-width:860px){.wd{grid-template-columns:1fr}}
+
+/* growth */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{position:relative;border-radius:22px;padding:28px 22px;background:var(--warm)}
+.step:nth-child(2){background:var(--peach)}
+.step:nth-child(3){background:color-mix(in srgb,var(--sun) 28%,var(--bg))}
+.step:nth-child(4){background:var(--sun);color:#fff}
+.step:nth-child(4) p{color:#fff3ea}
+.step em{font-style:normal;font-size:13px;font-weight:700;opacity:.8}
+.step h3{margin:6px 0 10px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.step:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:10px;height:10px;border-top:2px solid var(--sun);border-right:2px solid var(--sun);transform:translateY(-50%) rotate(45deg);z-index:1}
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
+.kid{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kid b{font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:19px}
+.kid small{color:var(--soft);display:block;font-size:14px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step::after{display:none}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+
+/* share */
+.share{background:var(--warm)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
+.news{background:var(--card);border-radius:22px;padding:24px}
+.news h3{margin-bottom:8px}
+.news a{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}
+.news a:hover{color:var(--sun)}
+.news time{color:var(--soft);font-size:14px;white-space:nowrap}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ph{border-radius:18px;overflow:hidden;background:var(--card);text-decoration:none}
+.ph svg{width:100%;aspect-ratio:4/3;height:auto}
+.ph span{display:block;padding:10px 14px;font-size:14px}
+.pray{margin-top:24px;background:var(--deep);color:#f6e6d6;border-radius:22px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.pray p{margin:0;font-family:"Gowun Dodum",sans-serif;font-size:20px}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.map{border-radius:22px;background:var(--warm);border:2px dashed var(--peach);min-height:280px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--soft)}
+.info dl{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px}
+.info dt{font-weight:700;color:var(--sun)}
+.info dd{margin:0}
+.blank{color:var(--soft);border-bottom:1px dashed var(--soft)}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+
+/* newcomer dialog */
+dialog{border:0;border-radius:24px;padding:0;max-width:min(480px,calc(100% - 32px));width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(40 20 10/.5)}
+.dlg{padding:28px}
+.dlg h3{font-size:26px;margin-bottom:6px}
+.dlg label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+.dlg input,.dlg select,.dlg textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.done{display:none;text-align:center;padding:20px 0}
+
+footer{background:var(--deep);color:#d9bca6;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer b{color:#f6e6d6;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:22px;display:block;margin-bottom:8px}
+footer p{margin:2px 0}
+footer nav{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;position:static;background:none;border:0}
+footer nav a{text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="bar">
+  <a class="logo" href="#top" aria-label="용원교회 처음으로">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e8692b"/><path d="M20 8v10M15 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M10 31V22l10-6 10 6v9z" fill="#fff"/><rect x="17.5" y="24" width="5" height="7" rx="2.5" fill="#e8692b"/></svg>
+   용원교회
+  </a>
+  <button class="menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><span></span></button>
+  <nav id="gnb" aria-label="주메뉴">
+   <ul>
+    <li><a href="#about">교회안내</a>
+     <ul class="sub"><li><a href="#about">인사말</a></li><li><a href="#about">교회 비전</a></li><li><a href="#about">섬기는 분들</a></li><li><a href="#worship">예배안내</a></li><li><a href="#visit">오시는 길</a></li></ul></li>
+    <li><a href="#word">말씀</a>
+     <ul class="sub"><li><a href="#word">주일설교</a></li><li><a href="#word">수요·금요 말씀</a></li><li><a href="#word">목회칼럼</a></li><li><a href="#word">설교 영상</a></li></ul></li>
+    <li><a href="#grow">양육</a>
+     <ul class="sub"><li><a href="#grow">새가족 과정</a></li><li><a href="#grow">성장·제자 과정</a></li><li><a href="#grow">교회학교</a></li><li><a href="#grow">성경통독</a></li></ul></li>
+    <li><a href="#share">나눔과교제</a>
+     <ul class="sub"><li><a href="#share">교회소식</a></li><li><a href="#share">주보</a></li><li><a href="#share">사진앨범</a></li><li><a href="#share">기도제목</a></li></ul></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="hero-in">
+  <div>
+   <h1>함께 걷는 믿음,<br>따뜻한 우리 교회</h1>
+   <p>처음 오신 분도 오래된 가족처럼. 용원교회는 말씀 안에서 서로를 돌보는 작은 공동체입니다.</p>
+   <p class="verse">“너희가 서로 사랑하면 이로써 모든 사람이 너희가 내 제자인 줄 알리라” 요한복음 13:35</p>
+   <div class="btns">
+    <a class="btn" href="#worship">예배 시간 보기</a>
+    <button class="btn ghost" type="button" data-new>새가족 등록</button>
+   </div>
+  </div>
+  <div class="art">
+   <svg viewBox="0 0 640 420" role="img" aria-label="노을 지는 언덕 위의 작은 교회">
+    <defs>
+     <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset="1" stop-color="#ffb46b"/></linearGradient>
+     <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a679"/><stop offset="1" stop-color="#d98a5f"/></linearGradient>
+     <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8754a"/><stop offset="1" stop-color="#a95a37"/></linearGradient>
+     <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4529"/><stop offset="1" stop-color="#6b321d"/></linearGradient>
+     <radialGradient id="glow"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="470" cy="150" r="120" fill="url(#glow)"/>
+    <circle cx="470" cy="150" r="58" fill="url(#sun)"/>
+    <path d="M60 90q30-14 60 0q24-12 46 2" fill="none" stroke="#fff4e6" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+    <path d="M250 60q22-10 44 0q18-8 34 2" fill="none" stroke="#fff4e6" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <path d="M0 270Q120 200 260 240T520 220T640 230V420H0z" fill="url(#h1)"/>
+    <path d="M0 320Q140 250 300 290T640 280V420H0z" fill="url(#h2)"/>
+    <!-- church -->
+    <g transform="translate(250 150)">
+     <ellipse cx="80" cy="150" rx="120" ry="12" fill="#7a3b22" opacity=".35"/>
+     <path d="M70 -10v26M61 0h18" stroke="#fff4e6" stroke-width="5" stroke-linecap="round"/>
+     <path d="M48 70V40l22-28 22 28v30z" fill="#fff6ec"/>
+     <path d="M70 12l22 28v30H70z" fill="#efd6c0"/>
+     <path d="M44 42l26-34 26 34" fill="none" stroke="#b4552a" stroke-width="7" stroke-linejoin="round"/>
+     <path d="M0 150V92l70-40 90 40v58z" fill="#fff6ec"/>
+     <path d="M70 52l90 40v58H70z" fill="#efd6c0"/>
+     <path d="M-8 96l78-46 98 44" fill="none" stroke="#b4552a" stroke-width="9" stroke-linejoin="round"/>
+     <rect x="58" y="108" width="24" height="42" rx="12" fill="#c25e2f"/>
+     <rect x="18" y="104" width="18" height="24" rx="9" fill="#ffc565"/>
+     <rect x="104" y="104" width="18" height="24" rx="9" fill="#ffc565"/>
+     <rect x="134" y="106" width="14" height="22" rx="7" fill="#f2ad52"/>
+     <circle cx="70" cy="44" r="7" fill="#ffc565"/>
+    </g>
+    <!-- trees -->
+    <g fill="#7f8a3a"><circle cx="208" cy="268" r="26"/><circle cx="186" cy="282" r="18"/><circle cx="452" cy="266" r="24"/><circle cx="476" cy="280" r="17"/></g>
+    <g fill="#5f6b28"><path d="M208 268a26 26 0 0 1 0 52z" opacity=".5"/><path d="M452 266a24 24 0 0 1 0 48z" opacity=".5"/></g>
+    <path d="M0 360Q160 310 330 345T640 335V420H0z" fill="url(#h3)"/>
+    <path d="M330 420q-10-40 10-76" fill="none" stroke="#f3c79c" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    <!-- people -->
+    <g fill="#3a2418"><circle cx="120" cy="352" r="7"/><path d="M110 384q0-22 10-22t10 22z"/><circle cx="142" cy="356" r="5.5"/><path d="M135 384q0-17 7-17t7 17z"/><circle cx="560" cy="348" r="7"/><path d="M550 380q0-22 10-22t10 22z"/></g>
+    <g fill="#fff4e6" opacity=".8"><path d="M560 70l6 4-6 4M576 60l5 3-5 3" stroke="#fff4e6" stroke-width="2" fill="none"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="quick band" aria-label="바로가기">
+ <div class="wrap qgrid" id="quick"></div>
+</section>
+
+<section class="worship band" id="worship">
+ <div class="wrap">
+  <h2>예배 안내</h2>
+  <p class="lead">누구나 오실 수 있습니다. 편한 차림으로 오셔도 괜찮아요.</p>
+  <div class="wgrid" id="wgrid"></div>
+  <p class="note">예배 시간은 예시입니다. 실제 시간으로 바꿔 주세요.</p>
+ </div>
+</section>
+
+<section class="greet band" id="about">
+ <div class="wrap">
+  <div class="portrait" aria-label="담임목사 사진 자리">
+   <svg viewBox="0 0 200 240" aria-hidden="true"><circle cx="100" cy="86" r="46" fill="#e8a37a"/><path d="M20 240q0-90 80-90t80 90z" fill="#b4552a"/><path d="M86 150l14 30 14-30z" fill="#fff6ec"/><text x="100" y="230" text-anchor="middle" font-size="13" fill="#fff6ec" font-family="sans-serif">사진을 넣어 주세요</text></svg>
+  </div>
+  <div>
+   <h2>담임목사 인사말</h2>
+   <blockquote>“주님의 사랑으로 서로의 이름을 불러 주는 교회가 되겠습니다.”</blockquote>
+   <p>용원교회 홈페이지를 찾아 주신 여러분을 주님의 이름으로 환영합니다. 우리 교회는 크지 않지만, 한 사람 한 사람의 삶을 귀하게 여기며 함께 기도하고 함께 밥을 나누는 가족 같은 공동체입니다.</p>
+   <p>믿음이 처음이신 분도, 오랜 신앙의 길을 걸어오신 분도 이곳에서 말씀의 위로와 쉼을 얻으시길 소망합니다. 언제든 편하게 찾아와 주세요.</p>
+   <p class="sign">담임목사<span>양흥석</span></p>
+   <div class="tabs"><a href="#about">교회 비전</a><a href="#about">교회 연혁</a><a href="#about">섬기는 분들</a><a href="#visit">오시는 길</a></div>
+   <p class="note">인사말 문장은 예시입니다. 목사님의 글로 바꿔 주세요.</p>
+  </div>
+ </div>
+</section>
+
+<section class="word band" id="word">
+ <div class="wrap">
+  <h2>말씀</h2>
+  <p class="lead">주일 말씀과 칼럼을 언제든 다시 보고 묵상할 수 있습니다.</p>
+  <div class="wd">
+   <a class="video" href="#word" aria-label="최신 주일설교 영상 보기">
+    <span class="play" aria-hidden="true"></span>
+    <small>이번 주 주일설교 · 양흥석 목사</small>
+    <b>내가 너와 함께 있어 (이사야 41:10)</b>
+   </a>
+   <div class="list" id="sermons"></div>
+  </div>
+  <p class="note">설교 제목과 날짜는 예시입니다. 실제 사이트에서는 유튜브 영상을 이 자리에 넣습니다.</p>
+ </div>
+</section>
+
+<section class="grow band" id="grow">
+ <div class="wrap">
+  <h2>양육</h2>
+  <p class="lead">처음 오신 날부터 섬기는 일꾼이 되기까지, 한 걸음씩 함께 걷습니다.</p>
+  <div class="steps" id="steps"></div>
+  <div class="kids" id="kids"></div>
+  <p class="note">과정 이름과 기간은 예시입니다.</p>
+ </div>
+</section>
+
+<section class="share band" id="share">
+ <div class="wrap">
+  <h2>나눔과교제</h2>
+  <p class="lead">함께 웃고, 함께 기도한 이야기들을 나눕니다.</p>
+  <div class="sgrid">
+   <div class="news">
+    <h3>교회소식</h3>
+    <div id="news"></div>
+   </div>
+   <div class="photos" id="photos"></div>
+  </div>
+  <div class="pray">
+   <p>이번 주 함께 기도해 주세요. 성탄 감사예배와 이웃 초청 잔치를 위하여</p>
+   <a class="btn" href="#share">기도제목 나누기</a>
+  </div>
+  <p class="note">소식과 사진은 예시입니다.</p>
+ </div>
+</section>
+
+<section class="visit band" id="visit">
+ <div class="wrap">
+  <div class="info">
+   <h2>오시는 길</h2>
+   <p class="lead">처음 오시는 길이 낯설다면 언제든 전화 주세요. 안내해 드리겠습니다.</p>
+   <dl>
+    <dt>주소</dt><dd><span class="blank">교회 주소를 입력하세요</span></dd>
+    <dt>전화</dt><dd><span class="blank">대표 전화번호</span></dd>
+    <dt>주차</dt><dd><span class="blank">주차 안내</span></dd>
+    <dt>대중교통</dt><dd><span class="blank">가까운 버스 정류장, 지하철역</span></dd>
+   </dl>
+  </div>
+  <div class="map">카카오맵 또는 네이버 지도를<br>이 자리에 넣습니다</div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <b>용원교회</b>
+   <p>담임목사 양흥석</p>
+   <p>주소 · 전화 · 이메일은 실제 정보로 입력해 주세요.</p>
+   <p>Copyright © 2026 용원교회. All rights reserved.</p>
+  </div>
+  <nav aria-label="하단메뉴"><a href="#about">교회안내</a><a href="#word">말씀</a><a href="#grow">양육</a><a href="#share">나눔과교제</a><a href="#top">개인정보처리방침</a></nav>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+ <form class="dlg" id="newForm">
+  <div id="formBody">
+   <h3 id="dlgTitle">새가족 등록</h3>
+   <p class="note" style="margin:0">남겨 주시면 담당자가 연락드립니다. (시안이라 실제로 전송되지는 않습니다)</p>
+   <label for="nName">이름</label><input id="nName" required autocomplete="name">
+   <label for="nPhone">연락처</label><input id="nPhone" type="tel" required autocomplete="tel">
+   <label for="nHow">어떻게 오시게 되었나요?</label>
+   <select id="nHow"><option>가족·지인 소개</option><option>인터넷 검색</option><option>지나가다가</option><option>기타</option></select>
+   <label for="nMsg">하고 싶은 말씀 (선택)</label><textarea id="nMsg" rows="3"></textarea>
+   <div class="row"><button type="button" class="btn ghost" data-close>닫기</button><button class="btn" type="submit">등록하기</button></div>
+  </div>
+  <div class="done" id="done">
+   <h3>환영합니다!</h3>
+   <p>시안에서는 여기까지 보여 드립니다. 실제 홈페이지에서는 담당자에게 전달됩니다.</p>
+   <button type="button" class="btn" data-close>닫기</button>
+  </div>
+ </form>
+</dialog>
+
+<script>
+{
+const ic={
+ clock:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="15"/><path d="M20 11v10l6 4" stroke-linecap="round"/></svg>',
+ play:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="9" width="30" height="22" rx="6"/><path d="M17 15l8 5-8 5z" fill="currentColor"/></svg>',
+ hand:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M20 33s-12-7-12-16a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 9-12 16-12 16z"/></svg>',
+ pin:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 35s11-10 11-19a11 11 0 0 0-22 0c0 9 11 19 11 19z"/><circle cx="20" cy="16" r="4"/></svg>'
+};
+const quick=[
+ ['clock','예배 시간','주일 오전 11시 외','#worship'],
+ ['play','이번 주 설교','영상으로 다시 보기','#word'],
+ ['hand','새가족 등록','처음 오셨나요?','new'],
+ ['pin','오시는 길','주소 · 주차 안내','#visit']];
+document.getElementById('quick').innerHTML=quick.map(([i,t,s,h])=>h==='new'
+ ?`<a class="q" href="#" data-new>${ic[i]}<span><b>${t}</b><small>${s}</small></span></a>`
+ :`<a class="q" href="${h}">${ic[i]}<span><b>${t}</b><small>${s}</small></span></a>`).join('');
+
+const worship=[
+ ['주일 예배',[['주일 1부 예배','오전 9:00'],['주일 2부 예배','오전 11:00'],['주일 오후 찬양예배','오후 2:00']]],
+ ['주중 예배',[['새벽기도회 (월~금)','오전 5:30'],['수요 예배','오후 7:30'],['금요 기도회','오후 8:00']]],
+ ['교회학교',[['유·초등부','주일 오전 11:00'],['중·고등부','주일 오전 11:00'],['청년부','주일 오후 1:00']]]];
+document.getElementById('wgrid').innerHTML=worship.map(([h,r])=>`<div class="wcard"><h3>${h}</h3><ul>${r.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div>`).join('');
+
+const sermons=[
+ ['주일','두려워하지 말라, 내가 함께하리라','2026. 12. 13 · 이사야 41:10'],
+ ['주일','기다림의 계절, 대림절의 소망','2026. 12. 06 · 누가복음 1:26-38'],
+ ['수요','믿음의 사람 아브라함','2026. 12. 09 · 창세기 12:1-4'],
+ ['칼럼','작은 교회가 가진 큰 기쁨','2026. 12. 07 · 목회칼럼']];
+document.getElementById('sermons').innerHTML=sermons.map(([t,a,b])=>`<a href="#word"><span class="tag">${t}</span><b>${a}</b><small>${b}</small></a>`).join('');
+
+const steps=[
+ ['1단계','새가족반','4주 · 교회와 복음을 알아가는 시간'],
+ ['2단계','성장반','8주 · 말씀과 기도의 기초 세우기'],
+ ['3단계','제자반','12주 · 예수님을 닮아가는 삶'],
+ ['4단계','섬김','셀 리더 · 교회학교 교사로 함께 섬기기']];
+document.getElementById('steps').innerHTML=steps.map(([e,h,p])=>`<div class="step"><em>${e}</em><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const kids=[['유·초등부','말씀과 놀이로 자라요'],['중·고등부','고민을 함께 나눠요'],['청년부','믿음으로 꿈을 꿔요'],['성경통독','1년 1독 함께 읽기']];
+document.getElementById('kids').innerHTML=kids.map(([b,s])=>`<a class="kid" href="#grow"><span><b>${b}</b><small>${s}</small></span><span aria-hidden="true">→</span></a>`).join('');
+
+const news=[['성탄 감사예배 및 이웃 초청 잔치','12.25'],['2027년 새해 특별새벽기도회 안내','12.14'],['김장 나눔 봉사, 감사합니다','12.01'],['12월 13일 주보','12.13'],['새가족 환영회 소식','11.30']];
+document.getElementById('news').innerHTML=news.map(([t,d])=>`<a href="#share"><span>${t}</span><time>${d}</time></a>`).join('');
+
+const scene=(sky,ground,obj)=>`<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="${sky}"/><path d="M0 84q40-16 80-4t80-6v46H0z" fill="${ground}"/>${obj}</svg>`;
+const photos=[
+ ['성탄 트리 장식',scene('#f8c9a0','#c8754a','<path d="M80 22l22 40H58z M80 40l26 44H54z" fill="#5f6b28"/><circle cx="80" cy="20" r="5" fill="#ffc565"/><circle cx="70" cy="60" r="3" fill="#e8692b"/><circle cx="90" cy="72" r="3" fill="#ffc565"/>')],
+ ['김장 나눔 봉사',scene('#fde3c8','#e9a679','<ellipse cx="80" cy="82" rx="38" ry="12" fill="#b4552a"/><path d="M58 76q8-24 22-6q14-20 22 6z" fill="#7f8a3a"/><path d="M66 74q6-12 14 0q8-12 14 0" fill="#e8692b"/>')],
+ ['주일학교 성탄 발표',scene('#f9b27a','#a95a37','<g fill="#3a2418"><circle cx="56" cy="58" r="7"/><path d="M48 90q0-24 8-24t8 24z"/><circle cx="80" cy="54" r="8"/><path d="M71 90q0-28 9-28t9 28z"/><circle cx="104" cy="58" r="7"/><path d="M96 90q0-24 8-24t8 24z"/></g><path d="M74 30l6-8 6 8-6 4z" fill="#fff1c9"/>')],
+ ['새가족 환영회',scene('#fdebd8','#d98a5f','<rect x="40" y="62" width="80" height="10" rx="5" fill="#8a4529"/><circle cx="60" cy="56" r="6" fill="#ffc565"/><circle cx="80" cy="54" r="7" fill="#e8692b"/><circle cx="100" cy="56" r="6" fill="#f2ad52"/>')],
+ ['구역 모임',scene('#f8d2ad','#b4552a','<path d="M50 84V60l30-20 30 20v24z" fill="#fff6ec"/><rect x="72" y="66" width="16" height="18" fill="#ffc565"/><path d="M44 62l36-26 36 26" fill="none" stroke="#8a4529" stroke-width="5"/>')],
+ ['찬양팀 연습',scene('#f9b27a','#8a4529','<path d="M66 36v40" stroke="#3a2418" stroke-width="4"/><circle cx="60" cy="78" r="8" fill="#3a2418"/><path d="M96 30v40" stroke="#3a2418" stroke-width="4"/><circle cx="90" cy="72" r="8" fill="#3a2418"/><path d="M66 36l30-6" stroke="#3a2418" stroke-width="5"/>')]];
+document.getElementById('photos').innerHTML=photos.map(([t,s])=>`<a class="ph" href="#share">${s}<span>${t}</span></a>`).join('');
+
+const btn=document.getElementById('menuBtn'),gnb=document.getElementById('gnb');
+btn.addEventListener('click',()=>{const o=gnb.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+gnb.addEventListener('click',e=>{if(e.target.closest('a')){gnb.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+
+const dlg=document.getElementById('dlg'),form=document.getElementById('newForm');
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-new]')){e.preventDefault();document.getElementById('formBody').style.display='';document.getElementById('done').style.display='none';form.reset();dlg.showModal()}
+ if(e.target.closest('[data-close]'))dlg.close();
+});
+form.addEventListener('submit',e=>{e.preventDefault();document.getElementById('formBody').style.display='none';document.getElementById('done').style.display='block'});
+}
+</script>
+</body>
+</html>
