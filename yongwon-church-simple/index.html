@@ -149,6 +149,7 @@ body:has(.view:not([hidden])) [data-view="about"] :is(h1,h2,h3,p,li,dt,dd,small,
 .gal figure{margin:0}
 .gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--gray)}
 .gal figcaption{padding:8px 2px 0;font-weight:600}
+.gal .phbox{aspect-ratio:16/9}
 @media(max-width:760px){.dept{grid-template-columns:1fr}}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:24px 18px}
 .bcard{margin:0}
@@ -376,7 +377,7 @@ footer p{margin:0;line-height:1.9}
      <li><a href="#kids">유초등부</a></li>
      <li><a href="#youth">중고등부</a></li>
      <li><a href="#events">교회행사</a></li>
-     <li><a href="#family">경조사</a></li>
+     <li><a href="#family">심방·경조사</a></li>
      <li><a href="#biz">교우사업체</a></li>
     </ul></div></div></li>
   </ul>
@@ -538,14 +539,15 @@ footer p{margin:0;line-height:1.9}
 
 <section id="family" data-view="family">
  <div class="in">
-  <h2>경조사</h2>
-  <table>
-   <thead><tr><th>구분</th><th>내용</th><th>날짜</th></tr></thead>
-   <tbody>
-    <tr><th class="empty">결혼 · 부고 등</th><td class="empty">경조사 소식 입력</td><td class="empty">날짜 입력</td></tr>
-   </tbody>
-  </table>
-  <p class="empty" style="margin-top:16px">경조사 소식은 이 표에 올라옵니다.</p>
+  <h2>심방·경조사</h2>
+  <div class="gal">
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+  </div>
  </div>
 </section>
 

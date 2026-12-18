@@ -386,6 +386,7 @@ body.admin{padding-bottom:64px}
 .itool{position:absolute;z-index:15;display:flex;gap:4px}
 .itool button{min-height:30px;box-shadow:0 2px 8px rgb(0 0 0/.15)}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid video{position:absolute;inset:0;width:100%;height:100%;background:#000;border-radius:4px;object-fit:contain}
 /* 메인 화면의 예배 안내는 작게 */
 body[data-v=home] #worship{padding:28px 0}
 body[data-v=home] #worship h2{font-size:21px;margin-bottom:12px}
@@ -423,6 +424,12 @@ body:not(.admin){-webkit-touch-callout:none}
 .q2{grid-column:2;grid-row:1}.q3{grid-column:2;grid-row:2}.q4{grid-column:3;grid-row:1}.q5{grid-column:3;grid-row:2}
 .q1 svg{width:72px;height:72px}.card.q1 b{font-size:28px;color:var(--green)}.q1 .qt{font-size:22px;line-height:1.4;word-break:keep-all}
 @media(max-width:760px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.qgrid .q1{grid-column:1/3;grid-row:auto}.qgrid .q2,.qgrid .q3,.qgrid .q4,.qgrid .q5{grid-column:auto;grid-row:auto}}
+.q1>.cv,.q2>.cv{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:8px;background:var(--gray)}
+.q1>.phbox.cv,.q2>.phbox.cv{align-content:center}
+.q1>svg,.q2>svg{display:none}
+.dline{margin:0 0 24px;padding:14px 0;border-top:2px solid var(--ink,#111);border-bottom:1px solid var(--line);font-size:16px}
+.dline b{margin-right:14px;color:var(--green);font-weight:700}
+.gal .phbox{aspect-ratio:16/9}
 </style>
 </head>
 <body>
@@ -457,12 +464,12 @@ body:not(.admin){-webkit-touch-callout:none}
      <li><a href="#history">교회 연혁</a></li>
      <li><a href="#bulletin">주보 보기</a></li>
     </ul></div></div></li>
-   <li data-views="kids youth events biz family"><a href="#kids">교제와나눔</a>
+   <li data-views="fellowship kids youth events biz family"><a href="#events">교제와나눔</a>
     <div class="mega"><div class="in"><p class="mt">교제와나눔</p><ul>
+     <li><a href="#events">교회행사</a></li>
      <li><a href="#kids">유초등부</a></li>
      <li><a href="#youth">중고등부</a></li>
-     <li><a href="#events">교회행사</a></li>
-     <li><a href="#family">경조사</a></li>
+     <li><a href="#family">심방·경조사</a></li>
      <li><a href="#biz">교우사업체</a></li>
     </ul></div></div></li>
   </ul>
@@ -494,7 +501,7 @@ body:not(.admin){-webkit-touch-callout:none}
   <a href="#about" onclick="setTimeout(()=>document.getElementById('about').scrollIntoView(),80)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M9.5 4.5h5M5 21V12l7-4 7 4v9M3 21h18M10 21v-5h4v5"/></svg>교회소개</a>
   <a href="#bulletin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>교회주보</a>
   <a href="#offering"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>온라인헌금</a>
-  <a href="#events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/></svg>용원갤러리</a>
+  <a href="#fellowship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/></svg>용원갤러리</a>
   <a href="#reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4zM12 6.500v6M9.500 8.500h5"/></svg>리딩 지저스</a>
   <a href="https://www.bskorea.or.kr/index_3.php" target="_blank" rel="noopener" aria-label="성경 읽기 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>성경 읽기</a>
 </nav>
@@ -531,8 +538,8 @@ body:not(.admin){-webkit-touch-callout:none}
 
 <section class="quick" data-view="home" aria-label="바로가기">
  <div class="in qgrid">
-  <a class="card q1" href="#sermon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><b>금주의 설교</b><span class="qd">12월 13일 주일 설교</span><strong class="qt">여호와는 나의 목자시니</strong><span class="qp">시편 23:1-6 · 양흥석 목사</span></a>
-  <a class="card q2" href="https://www.youtube.com/channel/UC_llVxVvGzLrr0EkQERGWxw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><b>유튜브</b><span>설교 영상 보기</span></a>
+  <a class="card q1" href="#sunam"><div class="phbox cv">금주 설교 커버</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><b>금주의 설교</b><span class="qd">12월 13일 주일 설교</span><strong class="qt">여호와는 나의 목자시니</strong><span class="qp">시편 23:1-6 · 양흥석 목사</span></a>
+  <a class="card q2" href="https://www.youtube.com/channel/UC_llVxVvGzLrr0EkQERGWxw" target="_blank" rel="noopener"><div class="phbox cv">지난주 설교 커버</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><b>유튜브</b><span>설교 영상 보기</span></a>
   <a class="card q3" href="#news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><b>교회소식</b><span>교회의 새로운 소식</span></a>
   <a class="card q4" href="#offering"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><b>온라인 헌금</b><span>헌금 계좌 안내</span></a>
   <a class="card q5" href="#bulletin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg><b>주보 보기</b><span>이번 주 주보</span></a>
@@ -576,37 +583,7 @@ body:not(.admin){-webkit-touch-callout:none}
  </div>
 </section>
 
-<section id="kids" data-view="kids">
- <div class="in">
-  <h2>유초등부</h2>
-  <div class="dept">
-   <img src="photo8.jpg" alt="초등부 비전트립" width="1632" height="1224" loading="lazy">
-   <dl>
-    <div><dt>예배</dt><dd>주일 오전 10:00 · 본당 3층</dd></div>
-    <div><dt>대상</dt><dd class="empty">대상 연령 입력</dd></div>
-    <div><dt>담당</dt><dd class="empty">담당 교역자·교사 입력</dd></div>
-    <div><dt>소개</dt><dd class="empty">부서 소개 입력</dd></div>
-   </dl>
-  </div>
- </div>
-</section>
-
-<section id="youth" data-view="youth">
- <div class="in">
-  <h2>중고등부</h2>
-  <div class="dept">
-   <div class="phbox">사진 자리</div>
-   <dl>
-    <div><dt>예배</dt><dd>주일 오후 12:30 · 교육관</dd></div>
-    <div><dt>대상</dt><dd class="empty">대상 연령 입력</dd></div>
-    <div><dt>담당</dt><dd class="empty">담당 교역자·교사 입력</dd></div>
-    <div><dt>소개</dt><dd class="empty">부서 소개 입력</dd></div>
-   </dl>
-  </div>
- </div>
-</section>
-
-<section id="events" data-view="events">
+<section id="events" data-view="events fellowship">
  <div class="in">
   <div class="hd"><h2>교회행사</h2><a class="more" href="#schedule">교회 일정 →</a></div>
   <div class="gal">
@@ -620,24 +597,49 @@ body:not(.admin){-webkit-touch-callout:none}
  </div>
 </section>
 
-<section id="biz" data-view="biz">
+<section id="kids" data-view="kids fellowship">
+ <div class="in">
+  <h2>유초등부</h2>
+  <p class="dline"><b>예배</b>주일 오전 10:00 · 본당 3층</p>
+  <div class="gal">
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">사진 설명 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">사진 설명 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">사진 설명 입력</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="youth" data-view="youth fellowship">
+ <div class="in">
+  <h2>중고등부</h2>
+  <p class="dline"><b>예배</b>주일 오후 12:30 · 교육관</p>
+  <div class="gal">
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">사진 설명 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">사진 설명 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">사진 설명 입력</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="family" data-view="family fellowship">
+ <div class="in">
+  <h2>심방·경조사</h2>
+  <div class="gal">
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="biz" data-view="biz fellowship">
  <div class="in">
   <h2>교우사업체</h2>
   <div class="bgrid" id="bgrid"></div>
   <p style="margin:20px 0 0"><button class="btn" type="button" id="badd" style="flex:none;padding:0 24px" hidden>+ 업체 카드 추가</button></p>
- </div>
-</section>
-
-<section id="family" data-view="family">
- <div class="in">
-  <h2>경조사</h2>
-  <table>
-   <thead><tr><th>구분</th><th>내용</th><th>날짜</th></tr></thead>
-   <tbody>
-    <tr><th class="empty">결혼 · 부고 등</th><td class="empty">경조사 소식 입력</td><td class="empty">날짜 입력</td></tr>
-   </tbody>
-  </table>
-  <p class="empty" style="margin-top:16px">경조사 소식은 이 표에 올라옵니다.</p>
  </div>
 </section>
 
@@ -1084,9 +1086,8 @@ body:not(.admin){-webkit-touch-callout:none}
  <div class="in">
   <div class="hd"><h2>설교 영상</h2><a class="more" href="https://www.youtube.com/channel/UC_llVxVvGzLrr0EkQERGWxw" target="_blank" rel="noopener">유튜브 채널 →</a></div>
   <div class="ser">
-   <!-- 실제 홈페이지에서는 아래 .vid 자리를 유튜브 퍼가기 코드로 바꿉니다.
-        <iframe src="https://www.youtube.com/embed/영상ID" title="주일 설교" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe> -->
-   <div class="vid" aria-label="유튜브 설교 영상 자리"><span></span><em>유튜브 영상</em></div>
+   <!-- 관리자 모드에서 아래 영상 자리를 누르면 편집한 설교 영상 파일(mp4)을 올릴 수 있습니다. -->
+   <div class="vid" aria-label="설교 영상 자리"><span></span><em>설교 영상</em></div>
    <div>
     <small>12월 13일 주일 설교</small>
     <h3>여호와는 나의 목자시니</h3>
@@ -1310,7 +1311,7 @@ mb.addEventListener('click',()=>mb.setAttribute('aria-expanded',gnb.classList.to
 gnb.addEventListener('click',e=>{if(e.target.closest('a')){gnb.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 
 // 페이지 이동: 메인(home)에는 슬라이드만 보이고, 메뉴를 누르면 해당 페이지 내용이 보입니다.
-const VIEWS=['home','about','pastor','staff','kids','youth','events','biz','family','history','reading','sunam','sunpm','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
+const VIEWS=['home','fellowship','about','pastor','staff','kids','youth','events','biz','family','history','reading','sunam','sunpm','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
 // 설교 페이지 3개는 설교 영상 화면(영상 자리 + 최근 설교 목록)을 복사해 보여줍니다.
 const serHTML=document.querySelector('#sermon .ser').outerHTML;
 document.querySelectorAll('.serbody').forEach(el=>{el.innerHTML=serHTML});
@@ -1484,9 +1485,9 @@ showMember();
  if(!document.body.classList.contains('admin')&&!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault();
 }));
 
-// 금주의 설교 박스는 설교 영상 화면의 최신 설교를 따라갑니다.
+// 금주의 설교 박스는 주일설교 · 주일오전 화면의 최신 설교를 따라갑니다.
 for(const [to,from] of [['.q1 .qd','small'],['.q1 .qt','h3'],['.q1 .qp','p']]){
- const a=document.querySelector(to),b=document.querySelector('#sermon .ser '+from);if(a&&b)a.textContent=b.textContent;
+ const a=document.querySelector(to),b=document.querySelector('#sunam .ser '+from);if(a&&b)a.textContent=b.textContent;
 }
 
 // 사진 파일 → 크기를 줄인 데이터 주소
@@ -1508,6 +1509,28 @@ const pickImage=done=>{
  i.click();
 };
 
+// 유튜브 주소 → 영상 번호, 홈 카드 커버(금주=최신, 지난주=직전 영상)
+const ytId=v=>{const m=String(v).match(/(?:youtu\.be\/|v=|embed\/|live\/|shorts\/)([\w-]{11})/);return m&&m[1]};
+const setCover=(card,id)=>{
+ let el=card.querySelector(':scope>img.cv,:scope>.phbox');if(!el)return;
+ if(el.tagName!=='IMG'){const im=document.createElement('img');im.className='cv';el.replaceWith(im);el=im}
+ el.alt='설교 영상 커버';el.dataset.yt=id;
+ if(card.classList.contains('q2')){card.href='https://www.youtube.com/watch?v='+id;card.target='_blank';card.rel='noopener'}el.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+};
+const newLatest=id=>{
+ const q1=document.querySelector('.q1'),q2=document.querySelector('.q2');if(!q1||!q2)return;
+ const cur=q1.querySelector(':scope>img.cv');
+ if(cur&&cur.dataset.yt&&cur.dataset.yt!==id)setCover(q2,cur.dataset.yt);
+ setCover(q1,id);dirty.add('.quick .in');
+};
+
+// 설교 영상 파일(mp4 등) 고르기
+const pickVideo=done=>{
+ const i=document.createElement('input');i.type='file';i.accept='video/mp4,video/webm,video/*';
+ i.onchange=()=>{const f=i.files[0];if(!f)return;if(!f.type.startsWith('video/')){modal('영상 파일(mp4)을 골라 주세요.');return}done(f)};
+ i.click();
+};
+
 // 내용 블록 저장
 let editing=false,timer=0;
 const dirty=new Set();
@@ -1520,6 +1543,7 @@ const flush=()=>{
   c.querySelectorAll('[contenteditable]').forEach(e=>{e.removeAttribute('contenteditable');e.removeAttribute('spellcheck')});
   c.querySelectorAll('.eimg').forEach(e=>e.classList.remove('eimg'));
   c.querySelectorAll('.dlmsg').forEach(e=>{e.textContent=''});
+  c.querySelectorAll('video[data-file]').forEach(v=>v.setAttribute('src',encodeURI(v.dataset.file)));
   state.blocks[sel]=c.innerHTML;
  });
  dirty.clear();persist();
@@ -1581,12 +1605,30 @@ document.addEventListener('click',async e=>{
  if(!pic&&!link)return;
  e.preventDefault();e.stopPropagation();
  if(!pic)return;
+ if(pic.closest('.q1,.q2')){
+  const v=await modal('이 카드에 보일 유튜브 설교 영상 주소를 붙여 넣어 주세요.',{value:''});if(!v)return;
+  const id=ytId(v);if(!id){modal('유튜브 영상 주소를 확인해 주세요.');return}
+  setCover(pic.closest('.q1,.q2'),id);dirty.add(sel);flush();setEditing(true);return;
+ }
  if(pic.classList.contains('vid')){
-  const v=await modal('유튜브 영상 주소를 붙여 넣어 주세요.',{value:''});if(!v)return;
-  const m=v.match(/(?:youtu\.be\/|v=|embed\/|live\/|shorts\/)([\w-]{11})/);
-  if(!m){modal('유튜브 영상 주소를 확인해 주세요.');return}
-  pic.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'" title="설교 영상" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-  dirty.add(sel);flush();return;
+  const v=await modal('유튜브 설교 영상 주소를 붙여 넣어 주세요. 편집한 영상 파일(mp4)을 올리려면 칸을 비우고 확인을 눌러 주세요.',{value:''});
+  if(v===null)return;
+  if(v.trim()){
+   const id=ytId(v);if(!id){modal('유튜브 영상 주소를 확인해 주세요.');return}
+   pic.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="설교 영상" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+   newLatest(id);dirty.add(sel);flush();setEditing(true);return;
+  }
+  pickVideo(async file=>{   const name=file.name;
+   const v=document.createElement('video');
+   v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('controlsList','nodownload');
+   v.dataset.file=name;v.src=encodeURI(name);
+   pic.replaceChildren(v);
+   dirty.add(sel);flush();
+   // 저장이 끝난 뒤에만 이 화면에서 바로 볼 수 있게 임시 주소를 연결합니다.
+   v.src=URL.createObjectURL(file);
+   await modal('영상 "'+name+'"을 연결했습니다. 이 파일을 index.html과 같은 폴더에 올려야 방문자에게 보입니다. (파일 이름을 바꾸지 마세요.)');
+  });
+  return;
  }
  pickImage(src=>{
   if(pic.tagName==='IMG')pic.src=src;
