@@ -488,7 +488,7 @@ footer p{margin:0;line-height:1.9}
  <div class="in">
   <h2>유초등부</h2>
   <div class="dept">
-   <img src="photo8.jpg" alt="초등부 비전트립" width="1632" height="1224" loading="lazy">
+   <div class="phbox">사진 자리</div>
    <dl>
     <div><dt>예배</dt><dd>주일 오전 10:00 · 본당 3층</dd></div>
     <div><dt>대상</dt><dd class="empty">대상 연령 입력</dd></div>
@@ -523,7 +523,6 @@ footer p{margin:0;line-height:1.9}
    <figure><img src="photo5.jpg" alt="문화행사 친정엄마와 2박 3일" loading="lazy"><figcaption>문화행사 · 친정엄마와 2박 3일</figcaption></figure>
    <figure><img src="photo6.jpg" alt="전도대회" loading="lazy"><figcaption>전도대회</figcaption></figure>
    <figure><img src="photo7.jpg" alt="크리스마스 트리 장식" loading="lazy"><figcaption>크리스마스 트리 장식</figcaption></figure>
-   <figure><img src="photo8.jpg" alt="초등부 비전트립" loading="lazy"><figcaption>초등부 비전트립</figcaption></figure>
   </div>
  </div>
 </section>
@@ -631,7 +630,7 @@ footer p{margin:0;line-height:1.9}
   </div>
   <div class="grp"><h3>장로</h3>
    <div class="people">
-    <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b class="empty">이름 입력</b><span>장로</span></div>
+    <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>이정한 협동장로</b><span>협동장로</span></div>
     <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>박궁평 은퇴장로</b><span>은퇴장로</span></div>
    </div>
   </div>
@@ -795,8 +794,7 @@ const slides=[
  ['photo4.jpg','김장김치와 수육으로 맛있는 식사'],
  ['photo5.jpg','문화행사 · 친정엄마와 2박 3일'],
  ['photo6.jpg','전도대회'],
- ['photo7.jpg','크리스마스 트리 장식'],
- ['photo8.jpg','초등부 비전트립']];
+ ['photo7.jpg','크리스마스 트리 장식']];
 const N=slides.length,track=document.getElementById('track'),dots=document.getElementById('dots'),slider=document.getElementById('slider');
 track.innerHTML=slides.map(([f,t,m],i)=>`<div class="slide${m==='contain'?'':' fill'}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${N}"><img class="bg" src="${f}" alt=""${i?' loading="lazy"':''}><img class="fg" src="${f}" alt="${t}"${i?' loading="lazy"':''}><div class="cap"><div><b>${t}</b></div></div></div>`).join('');
 dots.innerHTML=Array.from({length:N},(_,i)=>`<button type="button" aria-label="${i+1}번째 사진"></button>`).join('');

@@ -108,12 +108,13 @@ header .mega .in{display:block;height:auto;max-width:none;margin:0;padding:0 24p
 .track::-webkit-scrollbar{display:none}
 @media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 .slide{overflow:hidden}
+.track{align-items:flex-start;transition:height .3s}
+.slide{height:auto!important;display:block!important;background:none!important}
 .slide .bg{display:none!important}
-.slide .fg{object-fit:cover!important;object-position:center 40%;-webkit-mask-image:none!important;mask-image:none!important}
-.slide .fg[src*="photo1w"]{object-position:center center}
+.slide .fg{position:static!important;display:block;width:100%!important;height:auto!important;object-fit:fill!important;-webkit-mask-image:none!important;mask-image:none!important}
 .slide .bg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);max-width:none;object-fit:cover;filter:blur(24px) brightness(.8)}
 .slide .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
-.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;height:clamp(260px,46vw,600px);position:relative;display:grid;place-items:center;color:var(--soft);font-size:14px}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;height:clamp(200px,min(56.25vw,80vh),900px);position:relative;display:grid;place-items:center;color:var(--soft);font-size:14px}
 .slide:nth-child(even){background:light-dark(#eef0ef,#1f2321)}
 .cap{position:absolute;left:0;right:0;bottom:0;padding:48px max(4vw,16px) 46px;background:linear-gradient(transparent,rgb(0 0 0/.6));text-align:left}
 .cap div{max-width:1080px;margin:0 auto}
@@ -336,6 +337,12 @@ dl{margin:0;border-top:2px solid var(--ink)}
 dl div{padding:14px 0;border-bottom:1px solid var(--line)}
 dt{font-size:14px;color:var(--soft)}
 dd{margin:2px 0 0}
+.yd{border-bottom:1px solid var(--line)}
+.yd summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:20px;font-weight:700;color:var(--green)}
+.yd summary::-webkit-details-marker{display:none}
+.yd summary::after{content:"+";font-size:24px;font-weight:400}
+.yd[open] summary::after{content:"\2212"}
+.yd dl{border-top:1px solid var(--line)}
 .empty{color:var(--soft)}
 @media(max-width:760px){.way{grid-template-columns:1fr}}
 
@@ -430,6 +437,46 @@ body:not(.admin){-webkit-touch-callout:none}
 .dline{margin:0 0 24px;padding:14px 0;border-top:2px solid var(--ink,#111);border-bottom:1px solid var(--line);font-size:16px}
 .dline b{margin-right:14px;color:var(--green);font-weight:700}
 .gal .phbox{aspect-ratio:16/9}
+.bv{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);display:flex;flex-direction:column}
+.bv-bar{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.bv-bar h3{font-size:16px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bv-bar button{min-width:44px;height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);border-radius:6px;font:inherit;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.bv-bar button:hover:not(:disabled){border-color:var(--green);color:var(--green)}
+.bv-bar button:disabled{opacity:.35;cursor:default}
+.bv-bar .pg,.bv-bar .zl{min-width:60px;text-align:center;font-size:15px;color:var(--soft)}
+.bv-bar .sep{width:1px;height:28px;background:var(--line);margin:0 4px}
+.bv-bar .x{font-size:15px}
+.bv-stage{flex:1;overflow:auto;padding:16px;display:flex;cursor:grab;-webkit-overflow-scrolling:touch}
+.bv-stage.drag{cursor:grabbing;user-select:none}
+.bv-sheet{margin:auto;flex:none;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.bv-sheet img{display:block;width:100%;height:auto;pointer-events:none}
+.bv-tri{position:absolute;top:50%;width:56px;height:72px;margin-top:32px;transform:translateY(-50%);border:0;padding:0;background:transparent;cursor:pointer;z-index:2}
+.bv-tri::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(--line)}
+.bv-tri.l{left:10px}.bv-tri.l::before{clip-path:polygon(100% 0,0 50%,100% 100%)}
+.bv-tri.r{right:10px}.bv-tri.r::before{clip-path:polygon(0 0,100% 50%,0 100%)}
+.bv-tri:hover:not(:disabled)::before{background:var(--green)}
+.bv-tri:disabled{opacity:.25;cursor:default}
+.bv-tri:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.bv-it{margin:auto;flex:none}
+.bv-it .bv-sheet{margin:0}
+.bv-c{padding:10px 4px 0;color:#fff;text-align:center;font-size:17px;font-weight:600}
+.bv-sheet.photo{aspect-ratio:3/2;background:#111}
+.bv-sheet.photo img{height:100%;object-fit:contain}
+.albs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px 16px;margin-bottom:20px}
+.alb{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.alb .th{position:relative;display:block;overflow:hidden;border-radius:6px;aspect-ratio:16/9;background:var(--gray)}
+.alb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.alb:hover img{transform:scale(1.04)}
+.alb .n{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;line-height:1;padding:6px 9px;border-radius:99px}
+.alb b{display:block;padding:8px 2px 0;font-weight:600}
+.alb small{display:block;padding:0 2px;color:var(--soft);font-size:14px}
+.alb:hover b{color:var(--green)}
+.bv-sheet.ph{aspect-ratio:1.414/1;padding:5% 7%;box-sizing:border-box;font-size:calc(var(--bw,640px)/40);line-height:1.6}
+.bv-sheet.ph b{display:block;font-size:2em;color:var(--green);margin-bottom:.6em}
+.bv-sheet.ph span{display:block;color:var(--soft)}
+.bv-sheet.ph i{display:block;height:.7em;background:var(--gray);margin:.7em 0;border-radius:2px}
+@media(max-width:560px){.bv-bar{flex-wrap:wrap}.bv-bar h3{flex-basis:100%}}
+@media(max-width:600px){.bv-stage{padding:16px 8px}.bv-tri{width:36px;height:52px;margin-top:0}.bv-tri.l{left:2px}.bv-tri.r{right:2px}.bv-tri::before{background:rgba(255,255,255,.75)}}
 </style>
 </head>
 <body>
@@ -446,15 +493,10 @@ body:not(.admin){-webkit-touch-callout:none}
      <li><a href="#staff">섬기는 분들</a></li>
      <li><a href="#map">오시는 길</a></li>
     </ul></div></div></li>
-   <li data-views="sermon sunam sunpm special"><a href="#sunam">예배와 말씀</a>
+   <li data-views="sermon sunam special"><a href="#sunam">예배와 말씀</a>
     <div class="mega"><div class="in"><p class="mt">예배와 말씀</p><ul>
 
-     <li><a href="#sunam">주일설교</a>
-      <ul>
-       <li><a href="#sunam">주일오전</a></li>
-       <li><a href="#sunpm">주일오후</a></li>
-      </ul>
-     </li>
+     <li><a href="#sunam">주일설교</a></li>
      <li><a href="#special">특별예배설교</a></li>
     </ul></div></div></li>
    <li data-views="new schedule history news bulletin"><a href="#new">교회소식</a>
@@ -464,11 +506,14 @@ body:not(.admin){-webkit-touch-callout:none}
      <li><a href="#history">교회 연혁</a></li>
      <li><a href="#bulletin">주보 보기</a></li>
     </ul></div></div></li>
-   <li data-views="fellowship kids youth events biz family"><a href="#events">교제와나눔</a>
+   <li data-views="fellowship kids youth women1 women2 women3 events biz family"><a href="#events">교제와나눔</a>
     <div class="mega"><div class="in"><p class="mt">교제와나눔</p><ul>
      <li><a href="#events">교회행사</a></li>
      <li><a href="#kids">유초등부</a></li>
      <li><a href="#youth">중고등부</a></li>
+     <li><a href="#women1">1여전도회</a></li>
+     <li><a href="#women2">2여전도회</a></li>
+     <li><a href="#women3">3여전도회</a></li>
      <li><a href="#family">심방·경조사</a></li>
      <li><a href="#biz">교우사업체</a></li>
     </ul></div></div></li>
@@ -586,13 +631,16 @@ body:not(.admin){-webkit-touch-callout:none}
 <section id="events" data-view="events fellowship">
  <div class="in">
   <div class="hd"><h2>교회행사</h2><a class="more" href="#schedule">교회 일정 →</a></div>
-  <div class="gal">
-   <figure><img src="photo3.jpg" alt="김장김치 담그기" loading="lazy"><figcaption>김장김치 담그기</figcaption></figure>
-   <figure><img src="photo4.jpg" alt="김장김치와 수육으로 맛있는 식사" loading="lazy"><figcaption>김장김치와 수육으로 맛있는 식사</figcaption></figure>
-   <figure><img src="photo5.jpg" alt="문화행사 친정엄마와 2박 3일" loading="lazy"><figcaption>문화행사 · 친정엄마와 2박 3일</figcaption></figure>
-   <figure><img src="photo6.jpg" alt="전도대회" loading="lazy"><figcaption>전도대회</figcaption></figure>
-   <figure><img src="photo7.jpg" alt="크리스마스 트리 장식" loading="lazy"><figcaption>크리스마스 트리 장식</figcaption></figure>
-   <figure><img src="photo8.jpg" alt="초등부 비전트립" loading="lazy"><figcaption>초등부 비전트립</figcaption></figure>
+  <div class="albs" id="albs">
+   <button type="button" class="alb" data-k="thursday" data-t="목요전도대회" data-n="17" data-c="2026년 10월 8일|2026년 10월 15일|2026년 10월 23일|2026년 10월 26일|2026년 11월 5일|2026년 11월 12일|2026년 11월 12일|2026년 11월 19일|2026년 11월 19일|2026년 11월 26일|2026년 11월 26일|2026년 12월 3일|2026년 12월 10일|2026년 12월 10일|2026년 12월 17일|2026년 12월 17일|2026년 12월 17일"><span class="th"><img src="events/thursday/01.jpg" alt="목요전도대회" loading="lazy"><span class="n">17장</span></span><b>목요전도대회</b><small>2026.10.8 ~ 12.17</small></button>
+   <button type="button" class="alb" data-k="kimjang" data-t="김장김치 담그기" data-n="24"><span class="th"><img src="events/kimjang/01.jpg" alt="김장김치 담그기" loading="lazy"><span class="n">24장</span></span><b>김장김치 담그기</b><small>2026.12.5</small></button>
+   <button type="button" class="alb" data-k="culture" data-t="문화행사 · 친정엄마와 2박 3일" data-n="18"><span class="th"><img src="events/culture/01.jpg" alt="문화행사 · 친정엄마와 2박 3일" loading="lazy"><span class="n">18장</span></span><b>문화행사 · 친정엄마와 2박 3일</b><small>2026.11.21</small></button>
+   <button type="button" class="alb" data-k="thanks" data-t="추수감사주일" data-n="6"><span class="th"><img src="events/thanks/01.jpg" alt="추수감사주일" loading="lazy"><span class="n">6장</span></span><b>추수감사주일</b><small>2026.11.14</small></button>
+   <button type="button" class="alb" data-k="tour2" data-t="기독교 유적지 탐방 2차" data-n="12"><span class="th"><img src="events/tour2/01.jpg" alt="기독교 유적지 탐방 2차" loading="lazy"><span class="n">12장</span></span><b>기독교 유적지 탐방 2차</b><small>2026.10.22</small></button>
+   <button type="button" class="alb" data-k="tour1" data-t="기독교 유적지 탐방 1차" data-n="13"><span class="th"><img src="events/tour1/01.jpg" alt="기독교 유적지 탐방 1차" loading="lazy"><span class="n">13장</span></span><b>기독교 유적지 탐방 1차</b><small>2026.9.3</small></button>
+   <button type="button" class="alb" data-k="parents" data-t="어버이주일" data-n="19"><span class="th"><img src="events/parents/01.jpg" alt="어버이주일" loading="lazy"><span class="n">19장</span></span><b>어버이주일</b><small>2026.5.10</small></button>
+   <button type="button" class="alb" data-k="namji" data-t="남지 유채꽃밭 나들이" data-n="32"><span class="th"><img src="events/namji/01.jpg" alt="남지 유채꽃밭 나들이" loading="lazy"><span class="n">32장</span></span><b>남지 유채꽃밭 나들이</b></button>
+   <button type="button" class="alb" data-k="ordination" data-t="담임목사 임직식" data-n="35"><span class="th"><img src="events/ordination/01.jpg" alt="담임목사 임직식" loading="lazy"><span class="n">35장</span></span><b>담임목사 임직식</b><small>2025.12.7</small></button>
   </div>
  </div>
 </section>
@@ -601,10 +649,10 @@ body:not(.admin){-webkit-touch-callout:none}
  <div class="in">
   <h2>유초등부</h2>
   <p class="dline"><b>예배</b>주일 오전 10:00 · 본당 3층</p>
-  <div class="gal">
-   <figure><div class="phbox">사진 자리</div><figcaption class="empty">사진 설명 입력</figcaption></figure>
-   <figure><div class="phbox">사진 자리</div><figcaption class="empty">사진 설명 입력</figcaption></figure>
-   <figure><div class="phbox">사진 자리</div><figcaption class="empty">사진 설명 입력</figcaption></figure>
+  <div class="albs">
+   <button type="button" class="alb" data-r="kids" data-k="xmas" data-t="크리스마스 행사" data-n="25"><span class="th"><img src="kids/xmas/01.jpg" alt="크리스마스 행사" loading="lazy"><span class="n">25장</span></span><b>크리스마스 행사</b><small>2026.12.12</small></button>
+   <button type="button" class="alb" data-r="kids" data-k="english" data-t="영어회화" data-n="3"><span class="th"><img src="kids/english/01.jpg" alt="영어회화" loading="lazy"><span class="n">3장</span></span><b>영어회화</b><small>2026.10.31</small></button>
+   <button type="button" class="alb" data-r="kids" data-k="children" data-t="어린이주일" data-n="10"><span class="th"><img src="kids/children/01.jpg" alt="어린이주일" loading="lazy"><span class="n">10장</span></span><b>어린이주일</b><small>2026.5.3</small></button>
   </div>
  </div>
 </section>
@@ -621,16 +669,42 @@ body:not(.admin){-webkit-touch-callout:none}
  </div>
 </section>
 
+<section id="women1" data-view="women1 fellowship">
+ <div class="in">
+  <h2>1여전도회</h2>
+  <div class="albs">
+   <button type="button" class="alb" data-r="women" data-k="w1-26" data-t="1여전도회 2026년" data-n="9"><span class="th"><img src="women/w1-26/01.jpg" alt="1여전도회 2026년" loading="lazy"><span class="n">9장</span></span><b>1여전도회 2026년</b></button>
+   <button type="button" class="alb" data-r="women" data-k="w1-25" data-t="1여전도회 2025년" data-n="4"><span class="th"><img src="women/w1-25/01.jpg" alt="1여전도회 2025년" loading="lazy"><span class="n">4장</span></span><b>1여전도회 2025년</b></button>
+  </div>
+ </div>
+</section>
+
+<section id="women2" data-view="women2 fellowship">
+ <div class="in">
+  <h2>2여전도회</h2>
+  <div class="albs">
+   <button type="button" class="alb" data-r="women" data-k="w2-25" data-t="제2여전도회 헌신예배" data-n="1"><span class="th"><img src="women/w2-25/01.jpg" alt="제2여전도회 헌신예배" loading="lazy"><span class="n">1장</span></span><b>제2여전도회 헌신예배</b><small>2025.9.21</small></button>
+  </div>
+ </div>
+</section>
+
+<section id="women3" data-view="women3 fellowship">
+ <div class="in">
+  <h2>3여전도회</h2>
+  <div class="albs">
+   <button type="button" class="alb" data-r="women" data-k="w3-26" data-t="제3여전도회 헌신예배" data-n="10"><span class="th"><img src="women/w3-26/01.jpg" alt="제3여전도회 헌신예배" loading="lazy"><span class="n">10장</span></span><b>제3여전도회 헌신예배</b><small>2026.1.25</small></button>
+  </div>
+ </div>
+</section>
+
 <section id="family" data-view="family fellowship">
  <div class="in">
   <h2>심방·경조사</h2>
-  <div class="gal">
-   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
-   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
-   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
-   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
-   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
-   <figure><div class="phbox">사진 자리</div><figcaption class="empty">제목 입력</figcaption></figure>
+  <div class="albs">
+   <button type="button" class="alb" data-r="visit" data-k="home" data-t="가정심방" data-n="14"><span class="th"><img src="visit/home/01.jpg" alt="가정심방" loading="lazy"><span class="n">14장</span></span><b>가정심방</b></button>
+   <button type="button" class="alb" data-r="visit" data-k="hospital" data-t="병원심방" data-n="13"><span class="th"><img src="visit/hospital/01.jpg" alt="병원심방" loading="lazy"><span class="n">13장</span></span><b>병원심방</b></button>
+   <button type="button" class="alb" data-r="visit" data-k="work" data-t="사업장심방" data-n="2"><span class="th"><img src="visit/work/01.jpg" alt="사업장심방" loading="lazy"><span class="n">2장</span></span><b>사업장심방</b></button>
+   <button type="button" class="alb" data-r="visit" data-k="lee" data-t="이종환집사" data-n="5"><span class="th"><img src="visit/lee/01.jpg" alt="이종환집사" loading="lazy"><span class="n">5장</span></span><b>이종환집사</b><small>경조사</small></button>
   </div>
  </div>
 </section>
@@ -1017,9 +1091,37 @@ body:not(.admin){-webkit-touch-callout:none}
   <h2>교회 연혁</h2>
   <dl>
    <div><dt>1905년</dt><dd>용원교회 설립</dd></div>
-   <div><dt class="empty">연도 입력</dt><dd class="empty">연혁 내용 입력</dd></div>
-   <div><dt class="empty">연도 입력</dt><dd class="empty">연혁 내용 입력</dd></div>
   </dl>
+  <details class="yd">
+   <summary>2025년</summary>
+   <dl>
+    <div><dt>05.04</dt><dd>양흥석 목사 부임</dd></div>
+    <div><dt>07.06</dt><dd>유아세례(아멘)</dd></div>
+    <div><dt>08.06~07</dt><dd>고등부 수련회(단양)</dd></div>
+    <div><dt>12.07</dt><dd>양흥석 담임목사 위임 및 지동한 장로 은퇴식</dd></div>
+    <div><dt>12.28</dt><dd>신임 서리집사 임명(주상명)<br>구역장 임명(이점례, 정동연, 이미순, 신미경)</dd></div>
+   </dl>
+  </details>
+  <details class="yd" open>
+   <summary>2026년</summary>
+   <dl>
+    <div><dt>01.25</dt><dd>3여전도회 헌신예배</dd></div>
+    <div><dt>02.08</dt><dd>승강기 설치 완료</dd></div>
+    <div><dt>02.09~10</dt><dd>중등부 스키캠프(오크밸리)</dd></div>
+    <div><dt>02.11</dt><dd>1층 로비 확장 및 도색작업 완료</dd></div>
+    <div><dt>03.01</dt><dd>하늘샘교회 정용기 목사님 초청 오후예배</dd></div>
+    <div><dt>03.30~04.03</dt><dd>고난주간 특별 새벽기도회</dd></div>
+    <div><dt>04.03</dt><dd>예수정사 기념예배</dd></div>
+    <div><dt>04.05</dt><dd>부활주일 예배<br>전교인 전도대회</dd></div>
+    <div><dt>04.11</dt><dd>(진해동부교회) 연합전도대회</dd></div>
+    <div><dt>04.18</dt><dd>초등부 야외행사(대구 아쿠아리움)</dd></div>
+    <div><dt>04.26</dt><dd>1층 경사로 공사 완료<br>주방 전기 온수기 설치공사 완료</dd></div>
+    <div><dt>05.03</dt><dd>어린이주일<br>양흥석 담임목사 부임 1주년 기념 선물 제공</dd></div>
+    <div><dt>05.10</dt><dd>어버이주일</dd></div>
+    <div><dt>05.31</dt><dd>교회 냉난방기 설치(본당 1층, 본당 3층, 주방, 식당, 로뎀실)</dd></div>
+    <div><dt>12.27</dt><dd>신임 서리집사 임명(김성진, 김성모, 고미주, 조성길, 조자이)<br>구역장 임명(이점례, 안상숙, 전미경, 신미경)</dd></div>
+   </dl>
+  </details>
  </div>
 </section>
 
@@ -1054,7 +1156,7 @@ body:not(.admin){-webkit-touch-callout:none}
   </div>
   <div class="grp"><h3>장로</h3>
    <div class="people">
-    <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b class="empty">이름 입력</b><span>장로</span></div>
+    <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>이정한 협동장로</b><span>협동장로</span></div>
     <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>박궁평 은퇴장로</b><span>은퇴장로</span></div>
    </div>
   </div>
@@ -1076,9 +1178,7 @@ body:not(.admin){-webkit-touch-callout:none}
  </div>
 </section>
 
-<section id="sunam" data-view="sunam"><div class="in"><h2>주일설교 · 주일오전</h2><div class="serbody"></div></div></section>
-
-<section id="sunpm" data-view="sunpm"><div class="in"><h2>주일설교 · 주일오후</h2><div class="serbody"></div></div></section>
+<section id="sunam" data-view="sunam"><div class="in"><h2>주일설교</h2><div class="serbody"></div></div></section>
 
 <section id="special" data-view="special"><div class="in"><h2>특별예배설교</h2><div class="serbody"></div></div></section>
 
@@ -1126,7 +1226,7 @@ body:not(.admin){-webkit-touch-callout:none}
     <div>
      <small>이번 주 주보</small>
      <h3>2026년 12월 13일</h3>
-     <p>PDF · 2쪽</p>
+     <p>PDF · 4쪽</p>
      <button class="btn on dl" type="button">주보 보기</button>
     </div>
    </div>
@@ -1224,7 +1324,7 @@ const data=(k,d)=>state.data[k]||d;
 let rjRows,rjfRows;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const BLOCKS=['.logo','#gnb','.bible.rj','#worship .in','.quick .in','.top .in','#about .in','#kids .in','#youth .in','#events .in','#biz h2','#family .in','#reading .rj-hd','#reading [data-p=intro]','#history .in','#pastor .in','#staff .in','#news .hd','#sermon .in','#new .in','#bulletin .hd','#bulletin .latest','#map .in:first-child','#map .way','#offering .in','footer .in'];
-const COPIES=['#sunam .in','#sunpm .in','#special .in'];
+const COPIES=['#sunam .in','#special .in'];
 const restore=sel=>{const el=document.querySelector(sel);if(el&&state.blocks[sel]!=null)el.innerHTML=state.blocks[sel]};
 BLOCKS.forEach(restore);
 
@@ -1236,16 +1336,20 @@ const slides=data('slides',[
  ['photo4.jpg','김장김치와 수육으로 맛있는 식사'],
  ['photo5.jpg','문화행사 · 친정엄마와 2박 3일'],
  ['photo6.jpg','전도대회'],
- ['photo7.jpg','크리스마스 트리 장식'],
- ['photo8.jpg','초등부 비전트립']]);
+ ['photo7.jpg','크리스마스 트리 장식']]);
 const N=slides.length,track=document.getElementById('track'),dots=document.getElementById('dots'),slider=document.getElementById('slider');
 track.innerHTML=slides.map(([f,t,m],i)=>`<div class="slide${m==='contain'?'':' fill'}" role="group" aria-roledescription="slide" aria-label="${i+1} / ${N}"><img class="bg" src="${f}" alt=""${i?' loading="lazy"':''}><img class="fg" src="${f}" alt="${esc(t)}"${i?' loading="lazy"':''}><div class="cap"><div><b>${esc(t)}</b></div></div></div>`).join('');
 dots.innerHTML=Array.from({length:N},(_,i)=>`<button type="button" aria-label="${i+1}번째 사진"></button>`).join('');
 const db=dots.querySelectorAll('button');
 let cur=0;
 const go=i=>{cur=(i+N)%N;track.scrollTo({left:cur*track.clientWidth})};
-const mark=()=>{if(!track.clientWidth)return;cur=Math.round(track.scrollLeft/track.clientWidth);db.forEach((d,i)=>d.setAttribute('aria-current',i===cur))};
+let mark=()=>{if(!track.clientWidth)return;cur=Math.round(track.scrollLeft/track.clientWidth);db.forEach((d,i)=>d.setAttribute('aria-current',i===cur))};
+const fit=()=>{const s=track.children[cur];if(s&&s.offsetHeight)track.style.height=s.offsetHeight+'px'};
+const _mark=mark;
+mark=()=>{_mark();fit()};
 mark();
+addEventListener('resize',fit);
+track.querySelectorAll('.fg').forEach(im=>im.addEventListener('load',fit));
 track.addEventListener('scroll',()=>{clearTimeout(track._t);track._t=setTimeout(mark,80)});
 db.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
 document.getElementById('prev').addEventListener('click',()=>go(cur-1));
@@ -1284,7 +1388,63 @@ const events=data('events',[
 const files=data('files',['2026년 12월 6일','2026년 11월 29일','2026년 11월 22일','2026년 11월 15일']);
 document.getElementById('files').innerHTML=files.map(f=>`<li><span>${esc(f)} 주보</span><button type="button" class="dl">보기</button></li>`).join('');
 const msg=document.getElementById('dlmsg');
-document.getElementById('bulletin').addEventListener('click',e=>{if(e.target.closest('.dl'))msg.textContent='시안에서는 열리지 않습니다. 실제 홈페이지에서는 주보 PDF 파일이 열립니다.'});
+/* 주보 뷰어: 쪽 이미지 주소를 넣으면 실제 주보가 보입니다. 비어 있으면 시안용 빈 쪽이 나옵니다.
+   예) const bulletinPages=['bulletin/1213-1.jpg','bulletin/1213-2.jpg','bulletin/1213-3.jpg'] */
+const bulletinPages=[];
+document.addEventListener('DOMContentLoaded',()=>{
+ const bv=document.getElementById('bv'),st=document.getElementById('bvStage'),$=id=>document.getElementById(id);
+ let pages=[],cur=0,zoom=1,opener=null,title='',ratio=1.414;
+ const paged=()=>pages.length>=3&&!matchMedia('(max-width:600px)').matches; /* 핸드폰: 화살표 없이 아래로 쭉 */
+ const sheet=(p,i)=>p.photo&&p.c?`<div class="bv-it"><div class="bv-sheet photo"><img src="${esc(p.src)}" alt="${esc(title)} ${esc(p.c)}"></div><div class="bv-c">${esc(p.c)}</div></div>`:p.photo?`<div class="bv-sheet photo"><img src="${esc(p.src)}" alt="${esc(title)} ${i+1}번째 사진"></div>`:p.src?`<div class="bv-sheet"><img src="${esc(p.src)}" alt="주보 ${i+1}쪽"></div>`
+  :`<div class="bv-sheet ph"><b>주보 ${i+1}쪽</b><span>${esc(p.t)}</span><i></i><i></i><i style="width:70%"></i><i></i><i style="width:85%"></i></div>`;
+ function render(){
+  const list=paged()?[pages[cur]]:pages,base=paged()?cur:0;
+  st.innerHTML=list.map((p,i)=>sheet(p,base+i)).join('');
+  st.style.flexDirection=paged()?'row':'column';
+  st.style.gap='16px';
+  const w=Math.min(960,st.clientWidth-(paged()&&st.clientWidth>600?160:32),(st.clientHeight-32-(pages[0]&&pages[0].c?44:0))*ratio)*zoom;
+  st.querySelectorAll('.bv-sheet').forEach(el=>{el.style.width=w+'px';el.style.setProperty('--bw',w+'px')});
+  $('bvZl').textContent=Math.round(zoom*100)+'%';
+  $('bvOut').disabled=zoom<=1;$('bvIn').disabled=zoom>=3;
+  $('bvNav').style.display=paged()?'contents':'none';
+  $('bvPrev').hidden=$('bvNext').hidden=!paged();
+  $('bvPg').textContent=(cur+1)+' / '+pages.length;
+  $('bvPrev').disabled=cur===0;$('bvNext').disabled=cur===pages.length-1;
+  st.scrollTo(0,0);
+ }
+ function open(t,btn,list){
+  title=t;ratio=list?1.5:1.414;
+  pages=list||(bulletinPages.length?bulletinPages.map(src=>({src})):[1,2,3,4].map(()=>({t:t+' · 시안용 빈 쪽입니다. 실제 주보 이미지를 넣으면 이 자리에 나옵니다.'})));
+  cur=0;zoom=1;opener=btn;$('bvTitle').textContent=t;
+  bv.hidden=false;document.body.style.overflow='hidden';render();$('bvClose').focus();
+ }
+ function close(){bv.hidden=true;document.body.style.overflow='';if(opener)opener.focus()}
+ const go=d=>{const n=cur+d;if(paged()&&n>=0&&n<pages.length){cur=n;render()}};
+ const zm=d=>{zoom=Math.min(3,Math.max(1,Math.round((zoom+d)*10)/10));render()};
+ $('bvPrev').onclick=()=>go(-1);$('bvNext').onclick=()=>go(1);
+ $('bvIn').onclick=()=>zm(.5);$('bvOut').onclick=()=>zm(-.5);$('bvClose').onclick=close;
+ document.addEventListener('keydown',e=>{
+  if(bv.hidden)return;
+  if(e.key==='Escape')close();
+  else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1);
+  else if(e.key==='+'||e.key==='=')zm(.5);else if(e.key==='-')zm(-.5);
+ });
+ window.addEventListener('resize',()=>{if(!bv.hidden)render()});
+ let d=null;
+ st.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop};st.classList.add('drag')});
+ window.addEventListener('pointermove',e=>{if(d){st.scrollLeft=d.l-(e.clientX-d.x);st.scrollTop=d.t-(e.clientY-d.y)}});
+ window.addEventListener('pointerup',()=>{d=null;st.classList.remove('drag')});
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('.alb');if(!a)return;
+  const n=+a.dataset.n,caps=a.dataset.c?a.dataset.c.split("|"):[];
+  open(a.dataset.t,a,Array.from({length:n},(_,i)=>({photo:1,src:(a.dataset.r||'events')+'/'+a.dataset.k+'/'+String(i+1).padStart(2,'0')+'.jpg',c:caps[i]})));
+ });
+ document.getElementById('bulletin').addEventListener('click',e=>{
+  const b=e.target.closest('.dl');if(!b)return;
+  const li=b.closest('li');
+  open(li?li.querySelector('span').textContent:'2026년 12월 13일 주보',b);
+ });
+});
 
 const cp=document.getElementById('cpmsg'),acct=document.getElementById('acctNum');
 document.getElementById('copy').addEventListener('click',async()=>{
@@ -1311,7 +1471,7 @@ mb.addEventListener('click',()=>mb.setAttribute('aria-expanded',gnb.classList.to
 gnb.addEventListener('click',e=>{if(e.target.closest('a')){gnb.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 
 // 페이지 이동: 메인(home)에는 슬라이드만 보이고, 메뉴를 누르면 해당 페이지 내용이 보입니다.
-const VIEWS=['home','fellowship','about','pastor','staff','kids','youth','events','biz','family','history','reading','sunam','sunpm','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
+const VIEWS=['home','fellowship','about','pastor','staff','kids','youth','women1','women2','women3','events','biz','family','history','reading','sunam','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
 // 설교 페이지 3개는 설교 영상 화면(영상 자리 + 최근 설교 목록)을 복사해 보여줍니다.
 const serHTML=document.querySelector('#sermon .ser').outerHTML;
 document.querySelectorAll('.serbody').forEach(el=>{el.innerHTML=serHTML});
@@ -1745,5 +1905,22 @@ if(session.get())startAdmin();
 
 }
 </script>
+<div class="bv" id="bv" role="dialog" aria-modal="true" aria-label="주보 보기" hidden>
+ <div class="bv-bar">
+  <h3 id="bvTitle">주보</h3>
+  <span id="bvNav" style="display:contents">
+   <span class="pg" id="bvPg" aria-live="polite"></span>
+   <span class="sep"></span>
+  </span>
+  <button type="button" id="bvOut" aria-label="축소">−</button>
+  <span class="zl" id="bvZl">100%</span>
+  <button type="button" id="bvIn" aria-label="확대(돋보기)">+</button>
+  <span class="sep"></span>
+  <button type="button" class="x" id="bvClose">닫기</button>
+ </div>
+ <div class="bv-stage" id="bvStage"></div>
+ <button type="button" class="bv-tri l" id="bvPrev" aria-label="이전 쪽"></button>
+ <button type="button" class="bv-tri r" id="bvNext" aria-label="다음 쪽"></button>
+</div>
 </body>
 </html>
