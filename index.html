@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>용원교회</title>
+<meta name="description" content="대한예수교장로회 고신교단 용원교회 홈페이지입니다. 예배 시간, 교회 소식, 새가족 안내, 오시는 길을 확인하세요.">
+<link rel="canonical" href="https://yongwonchurch.co.kr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="용원교회">
+<meta property="og:description" content="대한예수교장로회 고신교단 용원교회 홈페이지입니다.">
+<meta property="og:url" content="https://yongwonchurch.co.kr/">
 <meta name="claude:search" content="대한예수교장로회 용원교회 홈페이지입니다. 흰 바탕에 초록색 포인트 하나만 쓰고, 교회소개, 예배·설교, 교회소식, 새가족, 오시는 길 다섯 메뉴로 구성됩니다. 메뉴 아래에 이달의 행사 사진이 자동으로 넘어가는 슬라이드와 다가오는 날짜가 강조되는 이번 달 교회 일정, 예배 시간표, 게시판형 교회소식과 그 아래 유튜브 설교 영상 자리, 새가족 안내, 주보 보기 목록, 지도 화면 자리와 네이버맵·카카오맵 열기 버튼, 예배시간을 둔 오시는 길, 온라인 헌금 계좌 안내가 있는 작은 교회 홈페이지 템플릿입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -1275,12 +1281,30 @@ body:not(.admin){-webkit-touch-callout:none}
  <div class="in">
   <h2>오시는 길<small class="maddr"><span class="ad">경상남도 창원시 진해구 용원남로17번길 7-9</span><span class="dot"> · </span><a href="tel:055-713-5545"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>055-713-5545</a></small></h2>
   <div class="mapbox" id="mapbox">
-   <!-- 실제 홈페이지: 카카오맵 '지도 퍼가기'에서 받은 코드를 이 div 안에 붙여 넣으면 지도가 보입니다. -->
+   <!-- 네이버 지도: 아래 NAVER_MAP_KEY에 발급받은 Client ID를 넣으면 이 자리에 지도가 보입니다. -->
    <div class="mapnote">
-    <b>지도 화면 자리</b>
-    <p>실제 홈페이지에서는 이 자리에 용원교회 위치 지도가 바로 보입니다.<br>시안 화면에서는 보안상 외부 지도를 띄울 수 없습니다.</p>
+    <b>용원교회 오시는 길</b>
+    <p>경상남도 창원시 진해구 용원남로17번길 7-9<br><a href="https://naver.me/59lLMrvi" target="_blank" rel="noopener">네이버 지도에서 위치 보기</a></p>
    </div>
   </div>
+  <script>
+  (()=>{
+   const NAVER_MAP_KEY=''; // 네이버 클라우드 Maps의 Client ID (Client Secret은 넣지 않습니다)
+   if(!NAVER_MAP_KEY)return;
+   const s=document.createElement('script');
+   s.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+NAVER_MAP_KEY+'&submodules=geocoder';
+   s.onload=()=>naver.maps.onJSContentLoaded=()=>naver.maps.Service.geocode({query:'경상남도 창원시 진해구 용원남로17번길 7-9'},(status,res)=>{
+    const a=status===naver.maps.Service.Status.OK&&res.v2.addresses[0];
+    if(!a)return;
+    const box=document.getElementById('mapbox'),el=document.createElement('div');
+    el.style.cssText='width:100%;height:100%';
+    box.replaceChildren(el);
+    const pos=new naver.maps.LatLng(a.y,a.x);
+    new naver.maps.Marker({position:pos,map:new naver.maps.Map(el,{center:pos,zoom:17}),title:'용원교회'});
+   });
+   document.head.appendChild(s);
+  })();
+  </script>
   <div class="mapbtn">
    <a class="btn on" href="https://naver.me/59lLMrvi" target="_blank" rel="noopener">네이버맵 열기</a>
    <a class="btn" href="https://map.kakao.com/?q=%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EC%A7%84%ED%95%B4%EA%B5%AC%20%EC%9A%A9%EC%9B%90%EB%82%A8%EB%A1%9C17%EB%B2%88%EA%B8%B8%207-9" target="_blank" rel="noopener">카카오맵 열기</a>
