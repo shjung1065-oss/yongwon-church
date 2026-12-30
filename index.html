@@ -1483,6 +1483,18 @@ document.addEventListener('DOMContentLoaded',()=>{
   st.style.gap='16px';
   const w=Math.min(960,st.clientWidth-(paged()&&st.clientWidth>600?160:32),(st.clientHeight-32-(pages[0]&&pages[0].c?44:0))*ratio)*zoom;
   st.querySelectorAll('.bv-sheet').forEach(el=>{el.style.width=w+'px';el.style.setProperty('--bw',w+'px')});
+  // 사진첩: 가로·세로 사진 모두 원래 비율 그대로, 잘리지 않게 화면에 가득 차도록 크기를 맞춤
+  st.querySelectorAll('.bv-sheet.photo').forEach(el=>{
+   const img=el.querySelector('img');
+   const fit=()=>{
+    if(!img.naturalWidth)return;
+    const r=img.naturalWidth/img.naturalHeight;
+    const aw=st.clientWidth-(paged()&&st.clientWidth>600?160:16);
+    const ah=st.clientHeight-32-(el.parentElement.classList.contains('bv-it')?44:0);
+    el.style.aspectRatio=r;el.style.width=Math.min(aw,ah*r)*zoom+'px';
+   };
+   if(img.complete)fit();else img.onload=fit;
+  });
   $('bvZl').textContent=Math.round(zoom*100)+'%';
   $('bvOut').disabled=zoom<=1;$('bvIn').disabled=zoom>=3;
   $('bvNav').style.display=paged()?'contents':'none';
