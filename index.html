@@ -417,6 +417,8 @@ body[data-v=home] #worship thead th{font-size:12px;padding:4px 8px}
 /* 메인 메뉴: 글씨를 조금 줄이고, 좌우 간격과 높이를 맞춤 */
 @media(min-width:761px){header .in{gap:10px}header>.in{max-width:none;padding:0 clamp(24px,4vw,64px)}.logo{margin-right:0}.gnb{flex:1;margin:0;gap:0;justify-content:flex-end}.gnb>li{justify-content:center}.gnb>li>a{font-size:clamp(15px,1.5vw,18px);padding:0 clamp(6px,1.4vw,20px);line-height:1}header .bible,header .lg{height:38px;min-height:38px;box-sizing:border-box;line-height:1;font-size:14px}header .bible{padding:0 clamp(10px,1.1vw,16px)}}
 /* 메인 메뉴바: 로고 왼쪽, 메뉴 가운데, 홈·로그인·회원가입 오른쪽 */
+/* 회원가입은 시안용 기능이라 숨김. 다시 보이려면 아래 한 줄을 지웁니다. */
+#join{display:none!important}
 header .lg{display:inline-flex;align-items:center;border:0;background:none;padding:0 5px;color:var(--soft);text-decoration:none}
 header .lg:hover{color:var(--green);text-decoration:underline}
 @media(min-width:761px){
