@@ -328,6 +328,7 @@ form .btn{width:100%}
 @media(max-width:760px){.bl{grid-template-columns:1fr}}
 .mapbox{height:clamp(280px,40vw,440px);margin-bottom:12px;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:grid;place-items:center;text-align:center;background:var(--gray) linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px}
 .mapbox iframe,.mapbox img{width:100%;height:100%;border:0;object-fit:cover}
+.mapbox .root_daum_roughmap{width:100%!important;height:100%;text-align:left}
 .mapnote{padding:24px}
 .mapnote b{font-size:17px}
 .mapnote p{margin:6px 0 0;font-size:14px;color:var(--soft)}
@@ -1283,7 +1284,8 @@ body:not(.admin){-webkit-touch-callout:none}
   <h2>오시는 길<small class="maddr"><span class="ad">경상남도 창원시 진해구 용원남로17번길 7-9</span><span class="dot"> · </span><a href="tel:055-713-5545"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>055-713-5545</a></small></h2>
   <div class="mapbox" id="mapbox">
    <!-- 네이버 지도: 아래 NAVER_MAP_KEY에 발급받은 Client ID를 넣으면 이 자리에 지도가 보입니다. -->
-   <iframe title="용원교회 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EC%A7%84%ED%95%B4%EA%B5%AC%20%EC%9A%A9%EC%9B%90%EB%82%A8%EB%A1%9C17%EB%B2%88%EA%B8%B8%207-9&amp;z=17&amp;hl=ko&amp;output=embed"></iframe>
+   <!-- 카카오맵 지도 퍼가기 (위 네이버 키를 넣으면 네이버 지도로 바뀝니다) -->
+   <div id="daumRoughmapContainer1798619795770" class="root_daum_roughmap root_daum_roughmap_landing"></div>
   </div>
   <script>
   (()=>{
@@ -1301,6 +1303,19 @@ body:not(.admin){-webkit-touch-callout:none}
     new naver.maps.Marker({position:pos,map:new naver.maps.Map(el,{center:pos,zoom:17}),title:'용원교회'});
    });
    document.head.appendChild(s);
+  })();
+  </script>
+  <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+  <script>
+  (()=>{
+   const box=document.getElementById('mapbox');
+   // 지도 자리가 화면에 보일 때 그 크기에 맞춰 한 번만 그립니다. (32px은 카카오맵 하단 막대)
+   const ro=new ResizeObserver(()=>{
+    if(!box.clientWidth||!window.daum||!daum.roughmap||!daum.roughmap.Lander)return;
+    ro.disconnect();
+    new daum.roughmap.Lander({timestamp:'1798619795770',key:'6wkf6rkp9ub',mapWidth:String(box.clientWidth),mapHeight:String(box.clientHeight-32)}).render();
+   });
+   ro.observe(box);
   })();
   </script>
   <div class="mapbtn">
