@@ -1473,7 +1473,7 @@ const bulletinPages=[];
 document.addEventListener('DOMContentLoaded',()=>{
  const bv=document.getElementById('bv'),st=document.getElementById('bvStage'),$=id=>document.getElementById(id);
  let pages=[],cur=0,zoom=1,opener=null,title='',ratio=1.414;
- const paged=()=>pages.length>=3&&!matchMedia('(max-width:600px)').matches; /* 핸드폰: 화살표 없이 아래로 쭉 */
+ const paged=()=>pages.length>=3&&!pages[0].photo&&!matchMedia('(max-width:600px)').matches; /* 사진첩은 PC·핸드폰 모두, 주보는 핸드폰에서 화살표 없이 아래로 쭉 */
  const sheet=(p,i)=>p.photo&&p.c?`<div class="bv-it"><div class="bv-sheet photo"><img src="${esc(p.src)}" alt="${esc(title)} ${esc(p.c)}"></div><div class="bv-c">${esc(p.c)}</div></div>`:p.photo?`<div class="bv-sheet photo"><img src="${esc(p.src)}" alt="${esc(title)} ${i+1}번째 사진"></div>`:p.src?`<div class="bv-sheet"><img src="${esc(p.src)}" alt="주보 ${i+1}쪽"></div>`
   :`<div class="bv-sheet ph"><b>주보 ${i+1}쪽</b><span>${esc(p.t)}</span><i></i><i></i><i style="width:70%"></i><i></i><i style="width:85%"></i></div>`;
  function render(){
