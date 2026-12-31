@@ -328,6 +328,7 @@ form .btn{width:100%}
 .bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:16px}
 #views{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:15px}#views svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}#views em{font-style:normal}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.blist a{display:block;color:var(--ink)}.blist a:hover{color:var(--green);text-decoration:underline}
 .spread{display:block;width:100%;padding:0;margin:0 0 16px;border:1px solid var(--line);background:#edf6fd;cursor:zoom-in}.spread img{display:block;width:100%;height:auto}
 .files{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .files li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 8px 4px;border-bottom:1px solid var(--line);font-size:15px}
@@ -519,7 +520,7 @@ body:not(.admin){-webkit-touch-callout:none}
      <li><a href="#sunam">주일설교</a></li>
      <li><a href="#special">특별예배설교</a></li>
     </ul></div></div></li>
-   <li data-views="new schedule history news bulletin"><a href="#new">교회소식</a>
+   <li data-views="new schedule history news bulletin b0103"><a href="#new">교회소식</a>
     <div class="mega"><div class="in"><p class="mt">교회소식</p><ul>
      <li><a href="#new">새가족 소개</a></li>
      <li><a href="#schedule">교회 일정</a></li>
@@ -1266,12 +1267,21 @@ body:not(.admin){-webkit-touch-callout:none}
  </div>
 </section>
 
-<section id="bulletin" data-view="bulletin">
+<section id="bulletin" data-view="bulletin b0103">
  <div class="in">
   <div class="hd"><h2>주보 보기</h2></div>
+  <div data-view="bulletin">
+   <table class="rj-tbl blist">
+    <thead><tr><th class="hm" style="width:72px">번호</th><th>제목</th><th class="hm" style="width:110px">작성자</th><th style="width:120px">날짜</th><th style="width:80px">조회 수</th></tr></thead>
+    <tbody><tr><td class="hm">1</td><td class="t"><a href="#b0103">2027.01.03. 주보</a></td><td class="hm">용원교회</td><td><a href="#b0103">2027.01.03</a></td><td id="lviews">-</td></tr></tbody>
+   </table>
+  </div>
+  <div data-view="b0103">
   <div class="bhead"><b>2027년 1월 3일</b><span id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr">조회수 </span><em></em></span></div>
   <button class="dl spread" type="button" aria-label="바깥면(교회소식·표지) 크게 보기"><img src="bulletin/0103-a.jpg?v=3" alt="2027년 1월 3일 주보 바깥면(교회소식·표지)" width="2400" height="1698"></button>
   <button class="dl spread" type="button" aria-label="안쪽면(예배 순서) 크게 보기"><img src="bulletin/0103-b.jpg?v=2" alt="2027년 1월 3일 주보 안쪽면(예배 순서)" width="2400" height="1698"></button>
+  <p style="margin:0;text-align:right"><a class="btn" href="#bulletin">목록</a></p>
+  </div>
   <ul class="files" id="files" hidden></ul>
   <p class="dlmsg" id="dlmsg" role="status"></p>
  </div>
@@ -1559,7 +1569,7 @@ mb.addEventListener('click',()=>mb.setAttribute('aria-expanded',gnb.classList.to
 gnb.addEventListener('click',e=>{if(e.target.closest('a')){gnb.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 
 // 페이지 이동: 메인(home)에는 슬라이드만 보이고, 메뉴를 누르면 해당 페이지 내용이 보입니다.
-const VIEWS=['home','fellowship','about','pastor','staff','support','kids','youth','women1','women2','women3','events','biz','family','history','reading','sunam','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
+const VIEWS=['home','fellowship','about','pastor','staff','support','b0103','kids','youth','women1','women2','women3','events','biz','family','history','reading','sunam','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
 // 설교 페이지 3개는 설교 영상 화면(영상 자리 + 최근 설교 목록)을 복사해 보여줍니다.
 const serHTML=document.querySelector('#sermon .ser').outerHTML;
 document.querySelectorAll('.serbody').forEach(el=>{el.innerHTML=serHTML});
@@ -1576,12 +1586,14 @@ const route=()=>{
 };
 addEventListener('hashchange',route);
 const showViews=async()=>{
- if(location.hash!=='#bulletin'||location.hostname.replace('www.','')!=='yongwonchurch.co.kr')return;
+ const detail=location.hash==='#b0103';
+ if((!detail&&location.hash!=='#bulletin')||location.hostname.replace('www.','')!=='yongwonchurch.co.kr')return;
  let seen=false;try{seen=!!sessionStorage.getItem('yw-seen-0103')}catch(_){}
  try{
-  const r=await fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/yongwonchurch.co.kr/bulletin-2027-01-03');
+  const r=await fetch('https://abacus.jasoncameron.dev/'+(detail&&!seen?'hit':'get')+'/yongwonchurch.co.kr/bulletin-2027-01-03');
   const n=(await r.json()).value;if(typeof n!=='number')return;
-  try{sessionStorage.setItem('yw-seen-0103','1')}catch(_){}
+  if(detail)try{sessionStorage.setItem('yw-seen-0103','1')}catch(_){}
+  document.getElementById('lviews').textContent=n.toLocaleString('ko-KR');
   const el=document.getElementById('views');el.querySelector('em').textContent=n.toLocaleString('ko-KR');el.hidden=false;
  }catch(_){}
 };
