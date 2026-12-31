@@ -1453,7 +1453,7 @@ document.getElementById('files').innerHTML=files.map(f=>`<li><span>${esc(f)} 주
 const msg=document.getElementById('dlmsg');
 /* 주보 뷰어: 쪽 이미지 주소를 넣으면 실제 주보가 보입니다. 비어 있으면 시안용 빈 쪽이 나옵니다.
    예) const bulletinPages=['bulletin/1213-1.jpg','bulletin/1213-2.jpg','bulletin/1213-3.jpg'] */
-const bulletinPages=[1,2,3,4].map(n=>'bulletin/0103-'+n+'.jpg');
+const bulletinPages=[1,2,3,4].map(n=>'bulletin/0103-'+n+'.jpg?v=2');
 document.addEventListener('DOMContentLoaded',()=>{
  const bv=document.getElementById('bv'),st=document.getElementById('bvStage'),$=id=>document.getElementById(id);
  let pages=[],cur=0,zoom=1,opener=null,title='',ratio=1.414;
