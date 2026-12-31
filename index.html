@@ -323,6 +323,7 @@ form .btn{width:100%}
 .latest h3{font-size:20px;font-weight:700;margin:4px 0 2px}
 .latest p{color:var(--soft);font-size:14px;margin:0 0 14px}
 .latest .btn{flex:none;padding:0 22px}
+.files:empty{display:none}
 .files{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .files li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 8px 4px;border-bottom:1px solid var(--line);font-size:15px}
 .files button{background:none;border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 14px;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
@@ -1248,7 +1249,7 @@ body:not(.admin){-webkit-touch-callout:none}
 
 <section id="bulletin" data-view="bulletin">
  <div class="in">
-  <div class="hd"><h2>주보 보기</h2><a class="more" href="#news">지난 주보 전체 →</a></div>
+  <div class="hd"><h2>주보 보기</h2></div>
   <div class="bl">
    <div class="latest">
     <div class="paper" aria-hidden="true"><span>주보</span></div>
@@ -1448,7 +1449,7 @@ const events=data('events',[
   :'<li class="none">이번 달 등록된 일정이 없습니다.</li>';
 }
 
-const files=data('files',['2026년 12월 6일','2026년 11월 29일','2026년 11월 22일','2026년 11월 15일']);
+const files=data('files',[]);
 document.getElementById('files').innerHTML=files.map(f=>`<li><span>${esc(f)} 주보</span><button type="button" class="dl">보기</button></li>`).join('');
 const msg=document.getElementById('dlmsg');
 /* 주보 뷰어: 쪽 이미지 주소를 넣으면 실제 주보가 보입니다. 비어 있으면 시안용 빈 쪽이 나옵니다.
