@@ -324,6 +324,10 @@ form .btn{width:100%}
 .latest p{color:var(--soft);font-size:14px;margin:0 0 14px}
 .latest .btn{flex:none;padding:0 22px}
 .files:empty{display:none}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:16px}
+#views{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:15px}#views svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}#views em{font-style:normal}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.spread{display:block;width:100%;padding:0;margin:0 0 16px;border:1px solid var(--line);background:#fff;cursor:zoom-in}.spread img{display:block;width:100%;height:auto}
 .files{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .files li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 8px 4px;border-bottom:1px solid var(--line);font-size:15px}
 .files button{background:none;border:1px solid var(--line);border-radius:6px;min-height:40px;padding:0 14px;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
@@ -1250,18 +1254,10 @@ body:not(.admin){-webkit-touch-callout:none}
 <section id="bulletin" data-view="bulletin">
  <div class="in">
   <div class="hd"><h2>주보 보기</h2></div>
-  <div class="bl">
-   <div class="latest">
-    <div class="paper" aria-hidden="true"><span>주보</span></div>
-    <div>
-     <small>이번 주 주보</small>
-     <h3>2027년 1월 3일</h3>
-     <p>4쪽</p>
-     <button class="btn on dl" type="button">주보 보기</button>
-    </div>
-   </div>
-   <ul class="files" id="files"></ul>
-  </div>
+  <div class="bhead"><b>2027년 1월 3일</b><span id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr">조회수 </span><em></em></span></div>
+  <button class="dl spread" type="button" aria-label="바깥면(교회소식·표지) 크게 보기"><img src="bulletin/0103-a.jpg" alt="2027년 1월 3일 주보 바깥면(교회소식·표지)" width="2400" height="1698"></button>
+  <button class="dl spread" type="button" aria-label="안쪽면(예배 순서) 크게 보기"><img src="bulletin/0103-b.jpg" alt="2027년 1월 3일 주보 안쪽면(예배 순서)" width="2400" height="1698"></button>
+  <ul class="files" id="files" hidden></ul>
   <p class="dlmsg" id="dlmsg" role="status"></p>
  </div>
 </section>
@@ -1536,9 +1532,7 @@ const posts=data('posts',[
  ['행사','송구영신예배(성찬식, 말씀뽑기)','2026.12.31'],
  ['행사','신임 서리집사·구역장 임명','2026.12.27'],
  ['행사','성탄감사예배','2026.12.25'],
- ['주보','12월 13일 주보','2026.12.12'],
- ['행사','교회 김장김치 담그기','2026.12.05'],
- ['주보','12월 6일 주보','2026.12.05']]);
+ ['행사','교회 김장김치 담그기','2026.12.05']]);
 const list=document.getElementById('list');
 const draw=f=>{list.innerHTML=posts.filter(p=>!f||p[0]===f).map(([k,t,d])=>`<li><a href="#news"><i>${esc(k)}</i><b>${esc(t)}</b><time>${esc(d)}</time></a></li>`).join('')||'<li class="empty" style="padding:15px 4px">등록된 '+(f==='공지'?'공지사항':'소식')+'이 없습니다.</li>'};
 draw('');
@@ -1566,6 +1560,17 @@ const route=()=>{
  if(v==='home')requestAnimationFrame(mark);
 };
 addEventListener('hashchange',route);
+const showViews=async()=>{
+ if(location.hash!=='#bulletin'||location.hostname.replace('www.','')!=='yongwonchurch.co.kr')return;
+ let seen=false;try{seen=!!sessionStorage.getItem('yw-seen-0103')}catch(_){}
+ try{
+  const r=await fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/yongwonchurch.co.kr/bulletin-2027-01-03');
+  const n=(await r.json()).value;if(typeof n!=='number')return;
+  try{sessionStorage.setItem('yw-seen-0103','1')}catch(_){}
+  const el=document.getElementById('views');el.querySelector('em').textContent=n.toLocaleString('ko-KR');el.hidden=false;
+ }catch(_){}
+};
+addEventListener('hashchange',showViews);
 
 // 리딩 지저스: 270일 성경읽기 게시판 (1일차부터 순서대로)
 {
@@ -1632,6 +1637,7 @@ document.addEventListener('click',e=>{
  route();
 });
 route();
+showViews();
 
 // ── 관리자 로그인과 수정 기능 ──
 // 주의: 시안용 잠금입니다. 실제 홈페이지에서는 서버에서 로그인을 확인해야 합니다.
