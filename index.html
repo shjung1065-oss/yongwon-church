@@ -229,6 +229,7 @@ body:has(.view:not([hidden])) section[data-view="about"]{background:rgb(255 255 
 .person b{display:block;font-size:17px;font-weight:700}
 .person span{font-size:14px;color:var(--soft)}
 #staff{background:var(--gray)}
+.slead{font-size:18px;margin:0 0 20px}.verse{margin:0 0 32px;padding:18px 20px;border-left:4px solid var(--green);background:var(--gray);line-height:1.9}.verse cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:var(--soft);text-align:right}
 .grp h3{font-size:22px;font-weight:700;margin:0 0 24px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
 .people{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),200px));justify-content:center;gap:36px clamp(56px,14vw,220px)}
 .person{display:flex;flex-direction:column;align-items:center;border:0;border-radius:0;background:none;padding:0}
@@ -503,12 +504,13 @@ body:not(.admin){-webkit-touch-callout:none}
  <div class="in">
   <a class="logo" href="#" aria-label="대한예수교장로회 용원교회"><img src="kosin-cross.png" alt="" width="46" height="54"><span><small>대한예수교장로회</small><b>용원교회</b></span></a>
   <ul class="gnb" id="gnb">
-   <li data-views="about worship pastor staff map"><a href="#about">교회안내</a>
+   <li data-views="about worship pastor staff support map"><a href="#about">교회안내</a>
     <div class="mega"><div class="in"><p class="mt">교회안내</p><ul>
      <li><a href="#about">교회소개</a></li>
      <li><a href="#worship">예배안내</a></li>
      <li><a href="#pastor">담임목사</a></li>
      <li><a href="#staff">섬기는 분들</a></li>
+     <li><a href="#support">돕는 곳</a></li>
      <li><a href="#map">오시는 길</a></li>
     </ul></div></div></li>
    <li data-views="sermon sunam special"><a href="#sunam">예배와 말씀</a>
@@ -1211,6 +1213,19 @@ body:not(.admin){-webkit-touch-callout:none}
 
 
 
+<section id="support" data-view="support">
+ <div class="in">
+  <h2>선교후원교회 및 단체</h2>
+  <p class="slead">용원교회는 이웃 교회 및 단체와 선교사님들을 섬기는 교회입니다.</p>
+  <blockquote class="verse">“그러므로 너희는 가서 모든 민족을 제자로 삼아 아버지와 아들과 성령의 이름으로 세례를 베풀고 내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라 볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라 하시니라”<cite>마태복음 28장 19-20절</cite></blockquote>
+  <dl>
+   <div><dt>해외선교</dt><dd>베트남 (한상현 선교사)<br>멕시코 (김정민 선교사)</dd></div>
+   <div><dt>미자립교회</dt><dd>두동교회 (김성규 목사)</dd></div>
+   <div><dt>기관</dt><dd>고려신학대학원</dd></div>
+  </dl>
+ </div>
+</section>
+
 <section id="news" data-view="news">
  <div class="in">
   <div class="hd"><h2>교회소식</h2><a class="more" href="#news">전체 보기 →</a></div>
@@ -1255,7 +1270,7 @@ body:not(.admin){-webkit-touch-callout:none}
  <div class="in">
   <div class="hd"><h2>주보 보기</h2></div>
   <div class="bhead"><b>2027년 1월 3일</b><span id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr">조회수 </span><em></em></span></div>
-  <button class="dl spread" type="button" aria-label="바깥면(교회소식·표지) 크게 보기"><img src="bulletin/0103-a.jpg" alt="2027년 1월 3일 주보 바깥면(교회소식·표지)" width="2400" height="1698"></button>
+  <button class="dl spread" type="button" aria-label="바깥면(교회소식·표지) 크게 보기"><img src="bulletin/0103-a.jpg?v=2" alt="2027년 1월 3일 주보 바깥면(교회소식·표지)" width="2400" height="1698"></button>
   <button class="dl spread" type="button" aria-label="안쪽면(예배 순서) 크게 보기"><img src="bulletin/0103-b.jpg" alt="2027년 1월 3일 주보 안쪽면(예배 순서)" width="2400" height="1698"></button>
   <ul class="files" id="files" hidden></ul>
   <p class="dlmsg" id="dlmsg" role="status"></p>
@@ -1378,7 +1393,7 @@ state.blocks=state.blocks||{};state.data=state.data||{};
 const data=(k,d)=>state.data[k]||d;
 let rjRows,rjfRows;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const BLOCKS=['.logo','#gnb','.bible.rj','#worship .in','.quick .in','.top .in','#about .in','#kids .in','#youth .in','#events .in','#biz h2','#family .in','#reading .rj-hd','#reading [data-p=intro]','#history .in','#pastor .in','#staff .in','#news .hd','#sermon .in','#new .in','#bulletin .hd','#bulletin .latest','#map .in:first-child','#map .way','#offering .in','footer .in'];
+const BLOCKS=['.logo','#gnb','.bible.rj','#worship .in','.quick .in','.top .in','#about .in','#kids .in','#youth .in','#events .in','#biz h2','#family .in','#reading .rj-hd','#reading [data-p=intro]','#history .in','#pastor .in','#staff .in','#support .in','#news .hd','#sermon .in','#new .in','#bulletin .hd','#bulletin .latest','#map .in:first-child','#map .way','#offering .in','footer .in'];
 const COPIES=['#sunam .in','#special .in'];
 const restore=sel=>{const el=document.querySelector(sel);if(el&&state.blocks[sel]!=null)el.innerHTML=state.blocks[sel]};
 BLOCKS.forEach(restore);
@@ -1450,7 +1465,7 @@ document.getElementById('files').innerHTML=files.map(f=>`<li><span>${esc(f)} 주
 const msg=document.getElementById('dlmsg');
 /* 주보 뷰어: 쪽 이미지 주소를 넣으면 실제 주보가 보입니다. 비어 있으면 시안용 빈 쪽이 나옵니다.
    예) const bulletinPages=['bulletin/1213-1.jpg','bulletin/1213-2.jpg','bulletin/1213-3.jpg'] */
-const bulletinPages=[1,2,3,4].map(n=>'bulletin/0103-'+n+'.jpg?v=2');
+const bulletinPages=[1,2,3,4].map(n=>'bulletin/0103-'+n+'.jpg?v=3');
 document.addEventListener('DOMContentLoaded',()=>{
  const bv=document.getElementById('bv'),st=document.getElementById('bvStage'),$=id=>document.getElementById(id);
  let pages=[],cur=0,zoom=1,opener=null,title='',ratio=1.414;
@@ -1544,7 +1559,7 @@ mb.addEventListener('click',()=>mb.setAttribute('aria-expanded',gnb.classList.to
 gnb.addEventListener('click',e=>{if(e.target.closest('a')){gnb.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 
 // 페이지 이동: 메인(home)에는 슬라이드만 보이고, 메뉴를 누르면 해당 페이지 내용이 보입니다.
-const VIEWS=['home','fellowship','about','pastor','staff','kids','youth','women1','women2','women3','events','biz','family','history','reading','sunam','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
+const VIEWS=['home','fellowship','about','pastor','staff','support','kids','youth','women1','women2','women3','events','biz','family','history','reading','sunam','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
 // 설교 페이지 3개는 설교 영상 화면(영상 자리 + 최근 설교 목록)을 복사해 보여줍니다.
 const serHTML=document.querySelector('#sermon .ser').outerHTML;
 document.querySelectorAll('.serbody').forEach(el=>{el.innerHTML=serHTML});
