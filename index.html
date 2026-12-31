@@ -1211,7 +1211,7 @@ body:not(.admin){-webkit-touch-callout:none}
   <div class="hd"><h2>교회소식</h2><a class="more" href="#news">전체 보기 →</a></div>
   <div class="tabs" role="group" aria-label="소식 분류">
    <button type="button" data-f="" aria-pressed="true">전체</button>
-   <button type="button" data-f="주보" aria-pressed="false">주보</button>
+   <button type="button" data-f="공지" aria-pressed="false">공지사항</button>
    <button type="button" data-f="행사" aria-pressed="false">행사</button>
   </div>
   <ul class="list" id="list"></ul>
@@ -1539,7 +1539,7 @@ const posts=data('posts',[
  ['행사','교회 김장김치 담그기','2026.12.05'],
  ['주보','12월 6일 주보','2026.12.05']]);
 const list=document.getElementById('list');
-const draw=f=>{list.innerHTML=posts.filter(p=>!f||p[0]===f).map(([k,t,d])=>`<li><a href="#news"><i>${esc(k)}</i><b>${esc(t)}</b><time>${esc(d)}</time></a></li>`).join('')};
+const draw=f=>{list.innerHTML=posts.filter(p=>!f||p[0]===f).map(([k,t,d])=>`<li><a href="#news"><i>${esc(k)}</i><b>${esc(t)}</b><time>${esc(d)}</time></a></li>`).join('')||'<li class="empty" style="padding:15px 4px">등록된 '+(f==='공지'?'공지사항':'소식')+'이 없습니다.</li>'};
 draw('');
 const tb=document.querySelectorAll('.tabs button');
 tb.forEach(b=>b.addEventListener('click',()=>{tb.forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
@@ -1938,7 +1938,7 @@ const LISTS={
  '메뉴 이름':menuEditor,
  '슬라이드 사진':()=>photoEditor('슬라이드 사진',data('slides',slides),'slides',[[1,'설명']],0),
  '교회 일정':()=>lineEditor('교회 일정','날짜(2026-12-25) | 행사 이름',events,'events',r=>r.length===2&&/^\d{4}-\d{2}-\d{2}$/.test(r[0])),
- '교회소식':()=>lineEditor('교회소식','분류(주보·행사·사진) | 제목 | 날짜',posts,'posts',r=>r.length===3),
+ '교회소식':()=>lineEditor('교회소식','분류(주보·행사·공지) | 제목 | 날짜',posts,'posts',r=>r.length===3),
  '지난 주보':()=>lineEditor('지난 주보','날짜만 한 줄에 하나씩 (예: 2026년 12월 13일)',files,'files',r=>r.length===1),
  '성경읽기':()=>lineEditor('오늘의 성경읽기','위에서부터 1일차입니다. 읽을 범위 | 유튜브 영상 ID',data('rj',rjRows),'rj',r=>r.length===2),
  '자료실':()=>lineEditor('자료실','제목 | 유튜브 영상 ID',data('rjf',rjfRows),'rjf',r=>r.length===2),
