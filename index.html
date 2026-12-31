@@ -1254,8 +1254,8 @@ body:not(.admin){-webkit-touch-callout:none}
     <div class="paper" aria-hidden="true"><span>주보</span></div>
     <div>
      <small>이번 주 주보</small>
-     <h3>2026년 12월 13일</h3>
-     <p>PDF · 4쪽</p>
+     <h3>2027년 1월 3일</h3>
+     <p>4쪽</p>
      <button class="btn on dl" type="button">주보 보기</button>
     </div>
    </div>
@@ -1453,7 +1453,7 @@ document.getElementById('files').innerHTML=files.map(f=>`<li><span>${esc(f)} 주
 const msg=document.getElementById('dlmsg');
 /* 주보 뷰어: 쪽 이미지 주소를 넣으면 실제 주보가 보입니다. 비어 있으면 시안용 빈 쪽이 나옵니다.
    예) const bulletinPages=['bulletin/1213-1.jpg','bulletin/1213-2.jpg','bulletin/1213-3.jpg'] */
-const bulletinPages=[];
+const bulletinPages=[1,2,3,4].map(n=>'bulletin/0103-'+n+'.jpg');
 document.addEventListener('DOMContentLoaded',()=>{
  const bv=document.getElementById('bv'),st=document.getElementById('bvStage'),$=id=>document.getElementById(id);
  let pages=[],cur=0,zoom=1,opener=null,title='',ratio=1.414;
@@ -1487,7 +1487,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function open(t,btn,list){
   title=t;ratio=list?1.5:1.414;
-  pages=list||(bulletinPages.length?bulletinPages.map(src=>({src})):[1,2,3,4].map(()=>({t:t+' · 시안용 빈 쪽입니다. 실제 주보 이미지를 넣으면 이 자리에 나옵니다.'})));
+  pages=list||(bulletinPages.length&&!btn.closest('li')?bulletinPages.map(src=>({src})):[1,2,3,4].map(()=>({t:t+' · 시안용 빈 쪽입니다. 실제 주보 이미지를 넣으면 이 자리에 나옵니다.'})));
   cur=0;zoom=1;opener=btn;$('bvTitle').textContent=t;
   bv.hidden=false;document.body.style.overflow='hidden';render();$('bvClose').focus();
  }
@@ -1515,7 +1515,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('bulletin').addEventListener('click',e=>{
   const b=e.target.closest('.dl');if(!b)return;
   const li=b.closest('li');
-  open(li?li.querySelector('span').textContent:'2026년 12월 13일 주보',b);
+  open(li?li.querySelector('span').textContent:'2027년 1월 3일 주보',b);
  });
 });
 
