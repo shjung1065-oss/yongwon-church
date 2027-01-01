@@ -476,7 +476,10 @@ body:not(.admin){-webkit-touch-callout:none}
 .qgrid .card>svg{box-sizing:content-box;width:36px;height:36px;padding:16px;border-radius:50%;background:#fff;color:var(--c);box-shadow:0 3px 10px rgb(0 0 0/.08)}
 .qgrid .card.q1{--c:#fff;background:linear-gradient(155deg,#347a52,#143a26);color:#fff}
 .qgrid .card.q1 b{color:#f3e2ac;font-family:"Gowun Batang",Batang,serif}
-.qgrid .card.q1 img.cv{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:58% 30%;border-radius:12px}
+.qgrid .card.q1:has(img.cv){justify-content:flex-end;min-height:420px;padding-bottom:28px}
+.qgrid .card.q1 img.cv{position:absolute;inset:0;z-index:-2;width:100%;height:100%;margin:0;max-width:none;aspect-ratio:auto;object-fit:cover;object-position:57% center;border-radius:0}
+.qgrid .card.q1:has(img.cv)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/0) 52%,rgb(8 32 20/.88) 88%)}
+.qgrid .card.q1:has(img.cv)::after{content:none}
 .qgrid .card.q1::after{content:"\271D";font-size:230px;right:10px;bottom:-40px}
 .qgrid .card.q2{--c:#c4302b;background:linear-gradient(155deg,#fff4f2,#f9d6d2)}
 .qgrid .card.q2::after{content:"\25B6\FE0E"}
