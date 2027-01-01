@@ -483,8 +483,11 @@ body:not(.admin){-webkit-touch-callout:none}
 @media(min-width:761px){.in.qgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:760px){.qgrid .card.q1:has(img.cv){min-height:560px}}
 .qgrid .card.q1::after{content:"\271D";font-size:230px;right:10px;bottom:-40px}
-.qgrid .card.q2{--c:#c4302b;background:linear-gradient(155deg,#fff4f2,#f9d6d2)}
-.qgrid .card.q2::after{content:"\25B6\FE0E"}
+.qgrid .card.q2{--c:#fff;background:#ff0000;color:#fff}
+.qgrid .card.q2 span{color:#fff}
+.qgrid .card.q2 .phbox{background:#0f0f0f;color:#fff}
+.qgrid .card.q2 .phbox::before{color:#ff0000;background:#fff;width:auto;font-size:16px;line-height:1;padding:8px 16px;border-radius:10px}
+.qgrid .card.q2::after{content:"\25B6\FE0E";opacity:.16}
 .qgrid .card.q3{--c:#1c6bb0;background:linear-gradient(155deg,#f2f8fe,#d2e6f8)}
 .qgrid .card.q3::after{content:"\2709\FE0E"}
 .qgrid .card.q4{--c:#a8700a;background:linear-gradient(155deg,#fffaec,#fae3ab)}
