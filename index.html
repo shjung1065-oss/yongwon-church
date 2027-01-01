@@ -1722,9 +1722,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   title=t;ratio=list?1.5:1.414;
   pages=list||(bulletinPages.length&&!btn.closest('li')?bulletinPages.map(src=>({src})):[1,2,3,4].map(()=>({t:t+' · 시안용 빈 쪽입니다. 실제 주보 이미지를 넣으면 이 자리에 나옵니다.'})));
   cur=0;zoom=1;opener=btn;$('bvTitle').textContent=t;
+  if(!(history.state&&history.state.bv))history.pushState({bv:1},''); /* 뒤로가기로 닫기 */
   bv.hidden=false;document.body.style.overflow='hidden';render();$('bvClose').focus();
  }
- function close(){bv.hidden=true;document.body.style.overflow='';if(opener)opener.focus()}
+ function hide(){bv.hidden=true;document.body.style.overflow='';if(opener)opener.focus()}
+ function close(){hide();if(history.state&&history.state.bv)history.back()}
+ window.addEventListener('popstate',()=>{if(!bv.hidden)hide()});
  const go=d=>{const n=cur+d;if(paged()&&n>=0&&n<pages.length){cur=n;render()}};
  const zm=d=>{zoom=Math.min(3,Math.max(1,Math.round((zoom+d)*10)/10));render()};
  $('bvPrev').onclick=()=>go(-1);$('bvNext').onclick=()=>go(1);
