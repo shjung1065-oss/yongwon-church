@@ -1777,9 +1777,10 @@ const posts=data('posts',[
  ['행사','어버이주일','2026.05.10'],
  ['행사','어린이주일 · 양흥석 담임목사 부임 1주년 기념 선물 제공','2026.05.03'],
  ['행사','전국 목사부부 수양회 참석(경주)','2026.04.27'],
- ['행사','담임목사 당진 동일교회 어린이부흥 컨퍼런스 참석','2026.04.20']]);
+ ['행사','담임목사 당진 동일교회 어린이부흥 컨퍼런스 참석','2026.04.20'],
+ ['공지','[신문기사] 용원교회 양흥석 목사 위임 감사예배 (고신뉴스)','2026.01.15','https://www.kosinnews.com/news/articleView.html?idxno=35655']]);
 const list=document.getElementById('list');
-const draw=f=>{list.innerHTML=posts.filter(p=>!f||p[0]===f).map(([k,t,d])=>`<li><a href="#news"><i>${esc(k)}</i><b>${esc(t)}</b><time>${esc(d)}</time></a></li>`).join('')||'<li class="empty" style="padding:15px 4px">등록된 '+(f==='공지'?'공지사항':'소식')+'이 없습니다.</li>'};
+const draw=f=>{list.innerHTML=posts.filter(p=>!f||p[0]===f).map(([k,t,d,u])=>`<li><a ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:'href="#news"'}><i>${esc(k)}</i><b>${esc(t)}</b><time>${esc(d)}</time></a></li>`).join('')||'<li class="empty" style="padding:15px 4px">등록된 '+(f==='공지'?'공지사항':'소식')+'이 없습니다.</li>'};
 draw('');
 const tb=document.querySelectorAll('.tabs button');
 tb.forEach(b=>b.addEventListener('click',()=>{tb.forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
