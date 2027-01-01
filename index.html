@@ -1285,7 +1285,7 @@ body:not(.admin){-webkit-touch-callout:none}
   </div>
   <div data-view="b0103">
   <div class="bhead"><b>2027년 1월 3일</b><span id="views" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr">조회수 </span><em></em></span></div>
-  <button class="dl spread" type="button" aria-label="바깥면(교회소식·표지) 크게 보기"><img src="bulletin/0103-a.jpg?v=9" alt="2027년 1월 3일 주보 바깥면(교회소식·표지)" width="2400" height="1698"></button>
+  <button class="dl spread" type="button" aria-label="바깥면(교회소식·표지) 크게 보기"><img src="bulletin/0103-a.jpg?v=10" alt="2027년 1월 3일 주보 바깥면(교회소식·표지)" width="2400" height="1698"></button>
   <button class="dl spread" type="button" aria-label="안쪽면(예배 순서) 크게 보기"><img src="bulletin/0103-b.jpg?v=3" alt="2027년 1월 3일 주보 안쪽면(예배 순서)" width="2400" height="1698"></button>
   <p style="margin:0;text-align:right"><a class="btn" href="#bulletin">목록</a></p>
   </div>
@@ -1482,7 +1482,7 @@ document.getElementById('files').innerHTML=files.map(f=>`<li><span>${esc(f)} 주
 const msg=document.getElementById('dlmsg');
 /* 주보 뷰어: 쪽 이미지 주소를 넣으면 실제 주보가 보입니다. 비어 있으면 시안용 빈 쪽이 나옵니다.
    예) const bulletinPages=['bulletin/1213-1.jpg','bulletin/1213-2.jpg','bulletin/1213-3.jpg'] */
-const bulletinPages=[1,2,3,4].map(n=>'bulletin/0103-'+n+'.jpg?v=10');
+const bulletinPages=[1,2,3,4].map(n=>'bulletin/0103-'+n+'.jpg?v=11');
 document.addEventListener('DOMContentLoaded',()=>{
  const bv=document.getElementById('bv'),st=document.getElementById('bvStage'),$=id=>document.getElementById(id);
  let pages=[],cur=0,zoom=1,opener=null,title='',ratio=1.414;
