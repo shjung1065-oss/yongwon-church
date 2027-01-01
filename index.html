@@ -507,13 +507,14 @@ body:not(.admin){-webkit-touch-callout:none}
  <div class="in">
   <a class="logo" href="#" aria-label="대한예수교장로회 용원교회"><img src="kosin-cross.png" alt="" width="46" height="54"><span><small>대한예수교장로회</small><b>용원교회</b></span></a>
   <ul class="gnb" id="gnb">
-   <li data-views="about worship pastor staff support map"><a href="#about">교회안내</a>
+   <li data-views="about worship pastor staff support mletter map"><a href="#about">교회안내</a>
     <div class="mega"><div class="in"><p class="mt">교회안내</p><ul>
      <li><a href="#about">교회소개</a></li>
      <li><a href="#worship">예배안내</a></li>
      <li><a href="#pastor">담임목사</a></li>
      <li><a href="#staff">섬기는 분들</a></li>
      <li><a href="#support">돕는 곳</a></li>
+     <li><a href="#mletter">선교편지</a></li>
      <li><a href="#map">오시는 길</a></li>
     </ul></div></div></li>
    <li data-views="sermon sunam special"><a href="#sunam">예배와 말씀</a>
@@ -1234,6 +1235,16 @@ body:not(.admin){-webkit-touch-callout:none}
  </div>
 </section>
 
+<section id="mletter" data-view="mletter">
+ <div class="in">
+  <div class="hd"><h2>선교편지</h2></div>
+  <table class="rj-tbl blist">
+   <thead><tr><th class="hm" style="width:72px">번호</th><th>제목</th><th style="width:120px">날짜</th></tr></thead>
+   <tbody><tr><td colspan="3">등록된 선교편지가 없습니다.</td></tr></tbody>
+  </table>
+ </div>
+</section>
+
 <section id="news" data-view="news">
  <div class="in">
   <div class="hd"><h2>교회소식</h2><a class="more" href="#news">전체 보기 →</a></div>
@@ -1410,7 +1421,7 @@ state.blocks=state.blocks||{};state.data=state.data||{};
 const data=(k,d)=>state.data[k]||d;
 let rjRows,rjfRows;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const BLOCKS=['.logo','#gnb','.bible.rj','#worship .in','.quick .in','.top .in','#about .in','#kids .in','#youth .in','#events .in','#biz h2','#family .in','#reading .rj-hd','#reading [data-p=intro]','#history .in','#pastor .in','#staff .in','#support .in','#news .hd','#sermon .in','#new .in','#bulletin .hd','#bulletin .latest','#map .in:first-child','#map .way','#offering .in','footer .in'];
+const BLOCKS=['.logo','#gnb','.bible.rj','#worship .in','.quick .in','.top .in','#about .in','#kids .in','#youth .in','#events .in','#biz h2','#family .in','#reading .rj-hd','#reading [data-p=intro]','#history .in','#pastor .in','#staff .in','#support .in','#mletter .in','#news .hd','#sermon .in','#new .in','#bulletin .hd','#bulletin .latest','#map .in:first-child','#map .way','#offering .in','footer .in'];
 const COPIES=['#sunam .in','#special .in'];
 const restore=sel=>{const el=document.querySelector(sel);if(el&&state.blocks[sel]!=null)el.innerHTML=state.blocks[sel]};
 BLOCKS.forEach(restore);
@@ -1576,7 +1587,7 @@ mb.addEventListener('click',()=>mb.setAttribute('aria-expanded',gnb.classList.to
 gnb.addEventListener('click',e=>{if(e.target.closest('a')){gnb.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 
 // 페이지 이동: 메인(home)에는 슬라이드만 보이고, 메뉴를 누르면 해당 페이지 내용이 보입니다.
-const VIEWS=['home','fellowship','about','pastor','staff','support','b0103','kids','youth','women1','women2','women3','events','biz','family','history','reading','sunam','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
+const VIEWS=['home','fellowship','about','pastor','staff','support','mletter','b0103','kids','youth','women1','women2','women3','events','biz','family','history','reading','sunam','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
 // 설교 페이지 3개는 설교 영상 화면(영상 자리 + 최근 설교 목록)을 복사해 보여줍니다.
 const serHTML=document.querySelector('#sermon .ser').outerHTML;
 document.querySelectorAll('.serbody').forEach(el=>{el.innerHTML=serHTML});
