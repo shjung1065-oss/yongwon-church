@@ -258,6 +258,9 @@ body:has(.view:not([hidden])) section[data-view="about"]{background:rgb(255 255 
 .person .av svg{width:48%;height:48%;color:#b9c0c8}
 .person span{order:-1;display:block;align-self:flex-start;margin-bottom:8px;color:var(--green);font-size:16px;font-weight:700;letter-spacing:-.02em}
 .person b{order:1;font-size:18px;font-weight:600;color:var(--ink)}
+/* 안수집사·교회 봉사자는 휴대폰에서도 한 줄에 3명 */
+.grp.three .people{grid-template-columns:repeat(3,minmax(0,200px));gap:36px clamp(10px,12vw,200px)}
+@media(max-width:600px){.grp.three .people{gap:24px 8px}.grp.three .person b{font-size:14px;word-break:keep-all}.grp.three .person span{font-size:13px}}
 .pastor{text-align:center}
 .pastor .intro{max-width:760px;margin:0 auto;padding:0;list-style:none}
 .pastor .intro li{font-size:clamp(17px,2vw,21px);line-height:1.8}
@@ -1297,7 +1300,7 @@ body:not(.admin){-webkit-touch-callout:none}
     <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>박궁평 은퇴장로</b><span>은퇴장로</span></div>
    </div>
   </div>
-  <div class="grp"><h3>안수집사</h3>
+  <div class="grp three"><h3>안수집사</h3>
    <div class="people">
     <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>김광선 안수집사</b><span>안수집사</span></div>
     <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>양현북 안수집사</b><span>안수집사</span></div>
@@ -1306,7 +1309,7 @@ body:not(.admin){-webkit-touch-callout:none}
     <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>이형우 은퇴안수집사</b><span>은퇴안수집사</span></div>
    </div>
   </div>
-  <div class="grp"><h3>교회 봉사자</h3>
+  <div class="grp three"><h3>교회 봉사자</h3>
    <div class="people">
     <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>김정은 집사</b><span>반주자</span></div>
     <div class="person"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><b>이점례 권사</b><span>주방총괄</span></div>
