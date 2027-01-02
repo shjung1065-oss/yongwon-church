@@ -338,6 +338,14 @@ td:last-child{white-space:nowrap}
 .sm-play path:first-child{fill:#f00}
 .sm-play:hover path:first-child{fill:#c00}
 .qgrid .card.q2 .phbox::before{content:"";width:84px;height:59px;padding:0;margin:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2068%2048%22%3E%3Crect%20width%3D%2268%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23f00%22%2F%3E%3Cpath%20d%3D%22M27%2034l18-10-18-10z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.sm-view .vid{container-type:inline-size;overflow:hidden;color:#fff}
+.sm-view .vid .sm-tx{pointer-events:none;text-align:left}
+.sm-view .vid .sm-tx b{max-width:40cqw;font-size:6.2cqw}
+.sm-view .vid .sm-tx em{position:static;font-size:3.6cqw;color:#ffe27a}
+.sm-view .vid .sm-tx i{font-size:2.8cqw}
+.sm-view .vid .sm-play{inset:0;transform:none;width:100%;height:100%;aspect-ratio:auto;display:grid;place-items:center}
+.sm-view .vid .sm-play svg{width:clamp(56px,11cqw,96px);height:auto;aspect-ratio:68/48}
+.sm-view .vid .sm-play[hidden]{display:none}
 .sm-cap{display:block;margin-top:12px;font-weight:600}
 .sm-card:hover .sm-cap{color:var(--green)}
 .sm-view{max-width:860px;margin:0 auto}
@@ -1857,11 +1865,11 @@ const smList='<div class="sm-list">'+SERMONS.map(s=>'<a class="sm-card" href="#s
 // 영상 가운데의 재생 버튼. 재생이 시작되면 사라집니다.
 const PLAY='<button type="button" class="sm-play" aria-label="설교 재생"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.200 0-26.500 1.400a8.500 8.500 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.500 8.500 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.500-1.400a8.500 8.500 0 0 0 6-6C67.900 35 67.9 24 67.9 24s0-11-1.4-16.3z"/><path fill="#fff" d="M27 34l18-10-18-10z"/></svg></button>';
 const addPlay=()=>document.querySelectorAll('.vid>video').forEach(v=>{if(!v.parentElement.querySelector('.sm-play'))v.insertAdjacentHTML('afterend',PLAY)});
-document.addEventListener('click',e=>{const b=e.target.closest('.sm-play');if(b&&!document.body.classList.contains('editing'))b.parentElement.querySelector('video').play()});
-document.addEventListener('play',e=>{const b=e.target.parentElement&&e.target.parentElement.querySelector('.sm-play');if(b)b.hidden=true},true);
+document.addEventListener('click',e=>{const b=e.target.closest('.sm-play');if(b&&!document.body.classList.contains('editing')){const v=b.parentElement.querySelector('video');v.controls=true;v.play()}});
+document.addEventListener('play',e=>{const b=e.target.parentElement&&e.target.parentElement.querySelector('.sm-play');if(b){b.hidden=true;b.parentElement.querySelector('.sm-tx')?.remove()}},true);
 const showSermon=id=>{
  const box=document.querySelector('#sunam .serbody'),s=SERMONS.find(x=>x.id===id);
- box.innerHTML=s?'<div class="sm-view"><h3>'+s.title+'</h3><dl><p><b>설교일</b><span>'+s.date+' 주일</span></p><p><b>성경본문</b><span>'+s.text+'</span></p><p><b>설교자</b><span>'+s.who+'</span></p></dl><div class="vid"><video controls playsinline preload="none" controlsList="nodownload" poster="'+s.thumb+'" src="'+s.video+'"></video></div><a class="sm-back" href="#sunam">목록</a></div>':smList;
+ box.innerHTML=s?'<div class="sm-view"><h3>'+s.title+'</h3><dl><p><b>설교일</b><span>'+s.date+' 주일</span></p><p><b>성경본문</b><span>'+s.text+'</span></p><p><b>설교자</b><span>'+s.who+'</span></p></dl><div class="vid"><video playsinline preload="none" controlsList="nodownload" poster="'+s.thumb+'" src="'+s.video+'"></video><div class="sm-tx"><b>'+s.title+'</b><em>'+s.text+'</em><i>'+s.date+' 주일<br>'+s.who+'</i></div></div><a class="sm-back" href="#sunam">목록</a></div>':smList;
  addPlay();
 };
 document.querySelector('#special .serbody').innerHTML='<div class="ser"><div class="vid" aria-label="설교 영상 자리"><span></span><em>영상 준비중</em></div></div>';
