@@ -1676,7 +1676,7 @@ const data=(k,d)=>state.data[k]||d;
 let rjRows,rjfRows;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const BLOCKS=['.logo','#gnb','.bible.rj','#worship .in','.quick .in','.top .in','#about .in','#kids .in','#youth .in','#events .in','#biz h2','#family .in','#reading .rj-hd','#reading [data-p=intro]','#history .in','#pastor .in','#staff .in','#support .in','#mletter .in','#news .hd','#sermon .in','#new .in','#bulletin .hd','#bulletin .latest','#map .in:first-child','#map .way','#offering .in','footer .in'];
-const COPIES=['#special .in'];
+const COPIES=[];
 const restore=sel=>{const el=document.querySelector(sel);if(el&&state.blocks[sel]!=null)el.innerHTML=state.blocks[sel]};
 BLOCKS.forEach(restore);
 
@@ -1858,27 +1858,32 @@ const SERMONS=[
  {id:'20261227',title:'여기까지 우리를 도우셨다',text:'사무엘상 7:3~12',date:'2026년 12월 27일',who:'양흥석 담임목사',video:'sermons/2026-12-27.mp4',thumb:'sermons/2026-12-27-thumb.jpg'}
 ];
 const smHover=s=>'<span class="sm-hv"><b>'+s.title+'</b><span>본문 · '+s.text+'</span><span>설교 · '+s.who+'</span></span>';
-const smList='<div class="sm-list">'+SERMONS.map(s=>'<a class="sm-card" href="#sunam-'+s.id+'"><span class="sm-th"><img src="'+s.thumb+'" alt="'+s.who+'"><span class="sm-tx"><b>'+s.title+'</b><em>'+s.text+'</em><i>'+s.date+' 주일<br>'+s.who+'</i></span>'+smHover(s)+'</span><span class="sm-cap">'+s.title+'</span></a>').join('')+'</div>';
+// 특별예배설교 목록. 새 설교는 맨 위에 한 줄 추가합니다. (kind: 예배 이름)
+const SPECIALS=[
+ {id:'20261231',title:'새시대를 받은 교회',text:'빌립보서 3:12~14',date:'2026년 12월 31일',kind:'송구영신예배',who:'양흥석 담임목사',video:'sermons/2026-12-31.mp4',thumb:'sermons/2026-12-31-thumb.jpg'}
+];
 // 영상 가운데의 재생 버튼. 재생이 시작되면 사라집니다.
 const PLAY='<button type="button" class="sm-play" aria-label="설교 재생"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.200 0-26.500 1.400a8.500 8.500 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.500 8.500 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.500-1.400a8.500 8.500 0 0 0 6-6C67.900 35 67.9 24 67.9 24s0-11-1.4-16.3z"/><path fill="#fff" d="M27 34l18-10-18-10z"/></svg></button>';
 const addPlay=()=>document.querySelectorAll('.vid>video').forEach(v=>{if(!v.parentElement.querySelector('.sm-play'))v.insertAdjacentHTML('afterend',PLAY)});
 document.addEventListener('click',e=>{const b=e.target.closest('.sm-play');if(b&&!document.body.classList.contains('editing')){const v=b.parentElement.querySelector('video');v.controls=true;v.play()}});
 document.addEventListener('play',e=>{const b=e.target.parentElement&&e.target.parentElement.querySelector('.sm-play');if(b){b.hidden=true;b.parentElement.querySelector('.sm-tx')?.remove()}},true);
-const showSermon=id=>{
- const box=document.querySelector('#sunam .serbody'),s=SERMONS.find(x=>x.id===id);
- box.innerHTML=s?'<div class="sm-view"><h3>'+s.title+'</h3><dl><p><b>설교일</b><span>'+s.date+' 주일</span></p><p><b>성경본문</b><span>'+s.text+'</span></p><p><b>설교자</b><span>'+s.who+'</span></p></dl><div class="vid"><video playsinline preload="none" controlsList="nodownload" poster="'+s.thumb+'" src="'+s.video+'"></video><div class="sm-tx"><b>'+s.title+'</b><em>'+s.text+'</em><i>'+s.date+' 주일<br>'+s.who+'</i></div></div><a class="sm-back" href="#sunam">목록</a></div>':smList;
+const smDay=s=>s.date+' '+(s.kind||'주일');
+const smList=(list,page)=>'<div class="sm-list">'+list.map(s=>'<a class="sm-card" href="#'+page+'-'+s.id+'"><span class="sm-th"><img src="'+s.thumb+'" alt="'+s.who+'"><span class="sm-tx"><b>'+s.title+'</b><em>'+s.text+'</em><i>'+smDay(s)+'<br>'+s.who+'</i></span>'+smHover(s)+'</span><span class="sm-cap">'+s.title+'</span></a>').join('')+'</div>';
+const showSermon=(page,list,id)=>{
+ const box=document.querySelector('#'+page+' .serbody'),s=list.find(x=>x.id===id);
+ box.innerHTML=s?'<div class="sm-view"><h3>'+s.title+'</h3><dl><p><b>설교일</b><span>'+smDay(s)+'</span></p><p><b>성경본문</b><span>'+s.text+'</span></p><p><b>설교자</b><span>'+s.who+'</span></p></dl><div class="vid"><video playsinline preload="none" controlsList="nodownload" poster="'+s.thumb+'" src="'+s.video+'"></video><div class="sm-tx"><b>'+s.title+'</b><em>'+s.text+'</em><i>'+smDay(s)+'<br>'+s.who+'</i></div></div><a class="sm-back" href="#'+page+'">목록</a></div>':smList(list,page);
  addPlay();
 };
-document.querySelector('#special .serbody').innerHTML='<div class="ser"><div class="vid" aria-label="설교 영상 자리"><span></span><em>영상 준비중</em></div></div>';
 const q1card=document.querySelector('.q1');
 COPIES.forEach(restore);
 const vEls=[...document.querySelectorAll('[data-view]')];
 const navLi=[...document.querySelectorAll('.gnb>li')];
 const route=()=>{
  let v=(location.hash||'').slice(1);
- const sm=v.match(/^sunam-(\d{8})$/);if(sm)v='sunam';
+ const sm=v.match(/^(sunam|special)-(\d{8})$/);if(sm)v=sm[1];
  if(!VIEWS.includes(v))v='home';
- showSermon(sm&&sm[1]);
+ showSermon('sunam',SERMONS,sm&&sm[1]==='sunam'&&sm[2]);
+ showSermon('special',SPECIALS,sm&&sm[1]==='special'&&sm[2]);
  document.body.dataset.v=v;
  vEls.forEach(el=>{el.hidden=!el.dataset.view.split(' ').includes(v)});
  navLi.forEach(li=>li.classList.toggle('cur',li.dataset.views.split(' ').includes(v)));
