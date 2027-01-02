@@ -309,6 +309,28 @@ td:last-child{white-space:nowrap}
 .ser li a:hover{color:var(--green)}
 .ser li span:last-child{color:var(--soft);white-space:nowrap}
 @media(max-width:760px){.ser{grid-template-columns:1fr}}
+.sm-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+@media(max-width:860px){.sm-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sm-list{grid-template-columns:1fr}}
+.sm-card{display:block;text-align:center}
+.sm-th{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;container-type:inline-size;color:#fff;text-align:left}
+.sm-th img{display:block;width:100%;height:100%;object-fit:cover}
+.sm-tx{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2.5cqw;padding:0 5cqw;background:linear-gradient(90deg,rgb(8 36 66/.94) 42%,rgb(8 36 66/0) 66%)}
+.sm-tx b{max-width:50cqw;font-size:7.4cqw;line-height:1.3;letter-spacing:-.03em}
+.sm-tx em{font-style:normal;font-size:4.4cqw;font-weight:600;color:#ffe27a}
+.sm-tx i{font-style:normal;font-size:3.5cqw;line-height:1.5;opacity:.92}
+.sm-hv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;background:rgb(0 0 0/.8);color:#fff;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.sm-hv b{font-size:19px;line-height:1.35}.sm-hv span{font-size:15px}
+@media(hover:hover){.sm-card:hover .sm-hv,.sm-card:focus-visible .sm-hv,.qgrid .card.q1:hover .sm-hv{opacity:1}}
+.qgrid .card.q1 .sm-hv{z-index:2;border-radius:inherit}
+.sm-cap{display:block;margin-top:12px;font-weight:600}
+.sm-card:hover .sm-cap{color:var(--green)}
+.sm-view{max-width:860px;margin:0 auto}
+.sm-view h3{font-size:24px;margin:0 0 14px}
+.sm-view dl{margin:0 0 20px;border-top:2px solid var(--green)}
+.sm-view dl>p{display:flex;gap:16px;margin:0;padding:10px 4px;border-bottom:1px solid var(--line)}
+.sm-view dl b{flex:none;width:72px}
+.sm-back{display:inline-block;margin-top:24px;padding:8px 24px;border:1px solid var(--line);border-radius:6px}
 .ser>.vid:only-child{grid-column:1/-1;justify-self:center;width:100%;max-width:760px}
 
 .tabs{display:flex;gap:20px;margin-bottom:8px;font-size:15px}
@@ -1632,7 +1654,7 @@ const data=(k,d)=>state.data[k]||d;
 let rjRows,rjfRows;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const BLOCKS=['.logo','#gnb','.bible.rj','#worship .in','.quick .in','.top .in','#about .in','#kids .in','#youth .in','#events .in','#biz h2','#family .in','#reading .rj-hd','#reading [data-p=intro]','#history .in','#pastor .in','#staff .in','#support .in','#mletter .in','#news .hd','#sermon .in','#new .in','#bulletin .hd','#bulletin .latest','#map .in:first-child','#map .way','#offering .in','footer .in'];
-const COPIES=['#sunam .in','#special .in'];
+const COPIES=['#special .in'];
 const restore=sel=>{const el=document.querySelector(sel);if(el&&state.blocks[sel]!=null)el.innerHTML=state.blocks[sel]};
 BLOCKS.forEach(restore);
 
@@ -1811,12 +1833,26 @@ gnb.addEventListener('click',e=>{if(e.target.closest('a')){gnb.classList.remove(
 const VIEWS=['home','fellowship','about','pastor','staff','support','mletter','mljp','mlmx','mlv','b0103','kids','youth','women1','women2','women3','events','biz','family','history','reading','sunam','special','worship','sermon','offering','schedule','news','bulletin','new','map'];
 // 설교 페이지 3개는 설교 영상 화면(영상 자리 + 최근 설교 목록)을 복사해 보여줍니다.
 const serHTML=document.querySelector('#sermon .ser').outerHTML;
-document.querySelectorAll('.serbody').forEach(el=>{el.innerHTML=serHTML});
+// 주일설교 목록. 새 설교는 맨 위에 한 줄 추가합니다.
+const SERMONS=[
+ {id:'20261227',title:'여기까지 우리를 도우셨다',text:'사무엘상 7:3~12',date:'2026년 12월 27일',who:'양흥석 담임목사',video:'sermons/2026-12-27.mp4',thumb:'sermons/2026-12-27-thumb.jpg'}
+];
+const smHover=s=>'<span class="sm-hv"><b>'+s.title+'</b><span>본문 · '+s.text+'</span><span>설교 · '+s.who+'</span></span>';
+const smList='<div class="sm-list">'+SERMONS.map(s=>'<a class="sm-card" href="#sunam-'+s.id+'"><span class="sm-th"><img src="'+s.thumb+'" alt="'+s.who+'"><span class="sm-tx"><b>'+s.title+'</b><em>'+s.text+'</em><i>'+s.date+' 주일<br>'+s.who+'</i></span>'+smHover(s)+'</span><span class="sm-cap">'+s.title+'</span></a>').join('')+'</div>';
+const showSermon=id=>{
+ const box=document.querySelector('#sunam .serbody'),s=SERMONS.find(x=>x.id===id);
+ box.innerHTML=s?'<div class="sm-view"><h3>'+s.title+'</h3><dl><p><b>설교일</b><span>'+s.date+' 주일</span></p><p><b>성경본문</b><span>'+s.text+'</span></p><p><b>설교자</b><span>'+s.who+'</span></p></dl><div class="vid"><video controls playsinline preload="none" controlsList="nodownload" poster="'+s.thumb+'" src="'+s.video+'"></video></div><a class="sm-back" href="#sunam">목록</a></div>':smList;
+};
+document.querySelector('#special .serbody').innerHTML='<div class="ser"><div class="vid" aria-label="설교 영상 자리"><span></span><em>영상 준비중</em></div></div>';
+const q1card=document.querySelector('.q1');
 COPIES.forEach(restore);
 const vEls=[...document.querySelectorAll('[data-view]')];
 const navLi=[...document.querySelectorAll('.gnb>li')];
 const route=()=>{
- let v=(location.hash||'').slice(1);if(!VIEWS.includes(v))v='home';
+ let v=(location.hash||'').slice(1);
+ const sm=v.match(/^sunam-(\d{8})$/);if(sm)v='sunam';
+ if(!VIEWS.includes(v))v='home';
+ showSermon(sm&&sm[1]);
  document.body.dataset.v=v;
  vEls.forEach(el=>{el.hidden=!el.dataset.view.split(' ').includes(v)});
  navLi.forEach(li=>li.classList.toggle('cur',li.dataset.views.split(' ').includes(v)));
@@ -1997,8 +2033,9 @@ showMember();
 }));
 
 // 금주의 설교 박스는 주일설교 · 주일오전 화면의 최신 설교를 따라갑니다.
-for(const [to,from] of [['.q1 .qd','small'],['.q1 .qt','h3'],['.q1 .qp','p']]){
- const a=document.querySelector(to),b=document.querySelector('#sunam .ser '+from);if(a&&b)a.textContent=b.textContent;
+if(q1card){
+ const s=SERMONS[0],qt=q1card.querySelector('.qt');if(qt)qt.textContent=s.title;
+ q1card.querySelector('.sm-hv')?.remove();q1card.insertAdjacentHTML('beforeend',smHover(s));
 }
 
 // 금주의 설교 카드 사진은 고정합니다.
